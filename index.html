@@ -106,6 +106,10 @@ section{padding:36px 0 8px}
 ol.timeline{list-style:none;margin:0;padding:12px 18px 20px}
 .timeline li{display:grid;grid-template-columns:62px 1fr;gap:12px;position:relative;padding:12px 0}
 .timeline li+li{border-top:1px solid var(--line)}
+.timeline li.has-map{cursor:pointer;margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:12px;transition:background .15s}
+.timeline li.has-map:hover,.timeline li.has-map:focus-visible{background:var(--chip);outline:none}
+.timeline li.has-map:focus-visible{box-shadow:0 0 0 2px var(--gorria)}
+.t-map{font-size:12px;font-weight:700;color:var(--gorria-ink);margin-left:auto;white-space:nowrap}
 .t-time{font-family:"Alfa Slab One",serif;font-size:15px;color:var(--gorria-ink);padding-top:2px}
 .t-title{font-weight:700;margin:0 0 2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .t-desc{margin:0;color:var(--muted);font-size:15px}
@@ -330,7 +334,7 @@ const DAYS = [
     title:"Iritsiera · Arrivo e primo giro",
     intro:"Si atterra la sera: check-in veloce e subito nell'Ensanche per i primi pintxos.",
     items:[
-      {t:"19:15", tag:"trasporto", h:"Atterraggio a Bilbao", d:"Bus A3247 (circa 20 min) o taxi verso il centro."},
+      {t:"19:15", tag:"trasporto", h:"Atterraggio a Bilbao", q:"Aeropuerto de Bilbao", d:"Bus A3247 (circa 20 min) o taxi verso il centro."},
       {t:"20:15", tag:"trasporto", h:"Check-in", d:"Lasciate le valigie e uscite subito: i bar si riempiono presto."},
       {t:"21:00", tag:"pintxos", h:"Primo giro di pintxos nell'Ensanche", d:"Partenza con il txangurro di Globo, poi Joselinni e La Olla.", p:["Globo","La Viña del Ensanche","La Olla"]},
       {t:"23:00", tag:"copa", h:"Una copa", d:"In un locale storico bellissimo.", p:["Bar Antigua Cigarrería"]},
@@ -340,10 +344,10 @@ const DAYS = [
     intro:"La domenica mattina è il momento più vivo del Casco Viejo. La sera molti locali chiudono: meglio un pranzo abbondante.",
     warn:"Domenica sera molti bar e ristoranti chiudono: controllate gli orari.",
     items:[
-      {t:"10:30", tag:"visita", h:"Casco Viejo e Siete Calles", d:"Plaza Nueva la domenica mattina, con il mercatino e tanta gente del posto. Poi la Catedral de Santiago e il Mercado de la Ribera da fuori."},
+      {t:"10:30", tag:"visita", h:"Casco Viejo e Siete Calles", q:"Plaza Nueva Bilbao", d:"Plaza Nueva la domenica mattina, con il mercatino e tanta gente del posto. Poi la Catedral de Santiago e il Mercado de la Ribera da fuori."},
       {t:"12:30", tag:"pintxos", h:"Vermut della domenica", d:"Vermut preparado e tortilla de chorizo.", p:["Café Estoril"]},
       {t:"14:00", tag:"txuleta", h:"Pranzo ad Artxanda", d:"Funicolare fino in cima e txuleta con la città ai piedi. Da prenotare.", p:["Txakoli Simón"]},
-      {t:"17:00", tag:"visita", h:"Guggenheim e la ría", d:"Il museo (lunedì è chiuso), Puppy e Maman, poi la passeggiata fino al ponte Zubizuri."},
+      {t:"17:00", tag:"visita", h:"Guggenheim e la ría", q:"Museo Guggenheim Bilbao", d:"Il museo (lunedì è chiuso), Puppy e Maman, poi la passeggiata fino al ponte Zubizuri."},
       {t:"20:00", tag:"copa", h:"Drink in terrazza", d:"Davanti al Guggenheim illuminato.", p:["Art Bilbao"]},
       {t:"21:30", tag:"pintxos", h:"Cena leggera", d:"Quello che trovate aperto: domenica sera la scelta è ridotta."},
     ]},
@@ -354,18 +358,18 @@ const DAYS = [
     options:{
       A:{label:"A · Costa di Bizkaia", items:[
         {t:"09:00", tag:"auto", h:"Ritiro auto e partenza", d:"Circa 40 minuti verso la costa."},
-        {t:"10:00", tag:"visita", h:"San Juan de Gaztelugatxe", d:"L'eremo sul mare, circa 240 gradini. Controllate se in inverno serve la prenotazione gratuita e com'è il meteo."},
-        {t:"13:30", tag:"pintxos", h:"Pranzo a Bermeo", d:"Pesce al porto di pescatori."},
-        {t:"15:30", tag:"visita", h:"Mundaka", d:"Il paesino di surfisti affacciato sull'estuario di Urdaibai."},
-        {t:"16:30", tag:"visita", h:"Gernika", d:"L'albero di Gernika, la Casa de Juntas e il murale del Guernica."},
+        {t:"10:00", tag:"visita", h:"San Juan de Gaztelugatxe", q:"San Juan de Gaztelugatxe", d:"L'eremo sul mare, circa 240 gradini. Controllate se in inverno serve la prenotazione gratuita e com'è il meteo."},
+        {t:"13:30", tag:"pintxos", h:"Pranzo a Bermeo", q:"Puerto de Bermeo", d:"Pesce al porto di pescatori."},
+        {t:"15:30", tag:"visita", h:"Mundaka", q:"Mundaka, Bizkaia", d:"Il paesino di surfisti affacciato sull'estuario di Urdaibai."},
+        {t:"16:30", tag:"visita", h:"Gernika", q:"Árbol de Gernika", d:"L'albero di Gernika, la Casa de Juntas e il murale del Guernica."},
         {t:"18:30", tag:"auto", h:"Rientro a Bilbao", d:"Riconsegna dell'auto."},
         {t:"21:00", tag:"pintxos", h:"Cena con tortilla", d:"Se aperti di lunedì.", p:["Txintxirri","Huevo Frito"]},
       ]},
       B:{label:"B · Donostia + Getaria", items:[
         {t:"09:00", tag:"auto", h:"Ritiro auto e partenza", d:"Circa 1h15 fino a San Sebastián."},
-        {t:"10:30", tag:"visita", h:"La Concha e Monte Igueldo", d:"Passeggiata lungo la baia e funicolare per il panorama."},
-        {t:"13:30", tag:"pintxos", h:"Pintxos nella Parte Vieja", d:"Anche qui alcuni bar riposano di lunedì: controllate prima."},
-        {t:"16:30", tag:"visita", h:"Getaria", d:"Il borgo marinaro del txakoli, sulla via del ritorno."},
+        {t:"10:30", tag:"visita", h:"La Concha e Monte Igueldo", q:"Playa de La Concha, San Sebastián", d:"Passeggiata lungo la baia e funicolare per il panorama."},
+        {t:"13:30", tag:"pintxos", h:"Pintxos nella Parte Vieja", q:"Parte Vieja, San Sebastián", d:"Anche qui alcuni bar riposano di lunedì: controllate prima."},
+        {t:"16:30", tag:"visita", h:"Getaria", q:"Getaria, Gipuzkoa", d:"Il borgo marinaro del txakoli, sulla via del ritorno."},
         {t:"19:00", tag:"auto", h:"Rientro a Bilbao", d:"Riconsegna dell'auto."},
         {t:"21:00", tag:"pintxos", h:"Cena con tortilla", d:"Se aperti di lunedì.", p:["Txintxirri","Huevo Frito"]},
       ]},
@@ -374,11 +378,11 @@ const DAYS = [
     title:"Agur · Ultimo giorno",
     intro:"Mattina di cultura, pranzo importante, ultimo giro e poi in aeroporto.",
     items:[
-      {t:"10:00", tag:"visita", h:"Guggenheim o Azkuna Zentroa", d:"Se il museo l'avete già visto: Azkuna Zentroa e il Mercado de la Ribera."},
+      {t:"10:00", tag:"visita", h:"Guggenheim o Azkuna Zentroa", q:"Museo Guggenheim Bilbao", d:"Se il museo l'avete già visto: Azkuna Zentroa e il Mercado de la Ribera."},
       {t:"13:30", tag:"txuleta", h:"Pranzo: la grande txuleta", d:"Il gran finale. In alternativa un menú del día da Bilbao Berria o La Pizarra.", p:["Amaren","Casa Rufo","Goizeko Izarra"]},
       {t:"16:00", tag:"pintxos", h:"Ultimo giro di pintxos", d:"I pintxos che mancano all'appello.", p:["El Sacacorchos","La Pizarra Brasa y Barra","Hambueysería Amaren"]},
       {t:"17:30", tag:"copa", h:"Brindisi finale", d:"Topa!", p:["Terraza de Yandiola"]},
-      {t:"18:15", tag:"trasporto", h:"Verso l'aeroporto", d:"Volo BIO → NAP alle 20:10."},
+      {t:"18:15", tag:"trasporto", h:"Verso l'aeroporto", q:"Aeropuerto de Bilbao", d:"Volo BIO → NAP alle 20:10."},
     ]},
 ];
 
@@ -409,6 +413,8 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } c
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mapUrl = p => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.q || (p.n + " Bilbao"));
 const findPlace = n => PLACES.find(p => p.n === n) || {n};
+// Un evento apre il suo luogo (q) oppure il primo posto della lista (p)
+const eventUrl = i => i.q ? mapUrl({q:i.q}) : (i.p && i.p.length ? mapUrl(findPlace(i.p[0])) : null);
 
 /* ---------- TEMA ---------- */
 const applyTheme = () => {
@@ -481,17 +487,22 @@ function renderDay(){
       ${d.options ? `<div class="opt-switch">${Object.entries(d.options).map(([k,o]) =>
         `<button data-opt="${k}" aria-pressed="${state.opt===k}">${esc(o.label)}</button>`).join("")}</div>` : ""}
       <ol class="timeline">
-        ${items.map(i => `
-          <li>
+        ${items.map(i => { const u = eventUrl(i); return `
+          <li${u ? ` class="has-map" data-map="${esc(u)}" role="link" tabindex="0" aria-label="${esc(i.h)}: apri su Google Maps"` : ""}>
             <div class="t-time">${i.t}</div>
             <div>
-              <p class="t-title">${esc(i.h)} <span class="tag ${i.tag}">${i.tag}</span></p>
+              <p class="t-title">${esc(i.h)} <span class="tag ${i.tag}">${i.tag}</span>${u ? '<span class="t-map">📍 Mappa</span>' : ""}</p>
               <p class="t-desc">${esc(i.d)}</p>
               ${chips(i.p)}
             </div>
-          </li>`).join("")}
+          </li>`; }).join("")}
       </ol>
     </article>`;
+  document.querySelectorAll("li[data-map]").forEach(li => {
+    const open = () => window.open(li.dataset.map, "_blank", "noopener");
+    li.addEventListener("click", e => { if (!e.target.closest("a")) open(); });
+    li.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
   document.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => { state.opt = b.dataset.opt; save(); renderDay(); });
 }
 
