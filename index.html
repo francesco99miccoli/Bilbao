@@ -62,6 +62,10 @@ h1,h2,h3,.display{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;lett
 .lauburu path,.lauburu use{fill:#fff}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.lauburu{animation:none}}
+.meteo{display:inline-flex;align-items:center;gap:8px;margin-top:14px;text-decoration:none;color:#fff;font-weight:600;font-size:15px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px 6px 8px;transition:background .15s}
+.meteo:hover{background:rgba(255,255,255,.26)}
+.meteo .m-ico{font-size:20px;line-height:1;background:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.meteo .m-arr{opacity:.8}
 .count{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
 .count .box{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 12px;min-width:70px;text-align:center}
 .count .n{font-family:"Alfa Slab One",serif;font-size:24px;display:block;line-height:1.1}
@@ -158,6 +162,12 @@ ol.timeline{list-style:none;margin:0;padding:12px 18px 20px}
 .check{list-style:none;padding:0!important}
 .check li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
 .check li:last-child{border-bottom:0}
+.check .ico{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;background:var(--chip)}
+.check .ico.food{background:color-mix(in srgb,var(--gorria) 14%,transparent)}
+.check .ico.art{background:color-mix(in srgb,var(--urdina) 16%,transparent)}
+.check .ico.car{background:color-mix(in srgb,var(--berdea) 16%,transparent)}
+.check .ico.place{background:color-mix(in srgb,#C9862B 18%,transparent)}
+.check li{align-items:center}
 .check input{width:20px;height:20px;accent-color:var(--berdea);margin-top:2px;flex:0 0 auto}
 .check label{cursor:pointer}
 .check small{display:block;color:var(--muted)}
@@ -167,6 +177,14 @@ ol.timeline{list-style:none;margin:0;padding:12px 18px 20px}
 .flight .line::after{content:"✈";position:absolute;left:50%;top:-12px;transform:translateX(-50%);background:var(--card);padding:0 4px;color:var(--gorria-ink)}
 .flight-meta{color:var(--muted);font-size:14px;margin:2px 0 14px}
 
+.box h3 .h-ico{margin-right:6px}
+.box p{margin:0 0 8px}
+.tip{background:color-mix(in srgb,var(--berdea) 10%,var(--card));border:1px solid color-mix(in srgb,var(--berdea) 35%,transparent);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.tip b.k{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:18px;margin-bottom:4px;color:var(--berdea)}
+:root[data-theme="dark"] .tip b.k{color:#3CC77E}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tip b.k{color:#3CC77E}}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.place .rank{font-family:"Alfa Slab One",serif;color:var(--gorria-ink);margin-right:6px}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
 .word{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .word b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:18px;color:var(--gorria-ink);display:block}
@@ -191,8 +209,11 @@ footer .eu{font-family:"Alfa Slab One",serif;font-size:22px;color:var(--ink);dis
   <div class="wrap">
     <div>
       <div class="kicker">Ongi etorri · Benvenuti</div>
-      <h1>Bilbo</h1>
-      <p class="sub">Bilbao · 26–29 dicembre 2026 · pintxos, txuleta e una giornata in macchina</p>
+      <h1>Bilbao</h1>
+      <p class="sub">26–29 dicembre 2026</p>
+      <a class="meteo" id="meteo" href="https://www.google.com/search?q=meteo+Bilbao" target="_blank" rel="noopener" aria-label="Meteo live di Bilbao su Google">
+        <span class="m-ico" id="meteoIco">🌦️</span><span id="meteoTxt">Meteo live</span><span class="m-arr">↗</span>
+      </a>
       <div class="count" id="count" aria-live="polite"></div>
     </div>
     <svg class="lauburu" viewBox="-110 -110 220 220" aria-hidden="true">
@@ -209,7 +230,9 @@ footer .eu{font-family:"Alfa Slab One",serif;font-size:22px;color:var(--ink);dis
   <div class="wrap">
     <a href="#egunak"><small>Egunak</small>Giorni</a>
     <a href="#jatetxeak"><small>Jatetxeak</small>Dove mangiare</a>
+    <a href="#gosariak"><small>Gosariak</small>Colazioni</a>
     <a href="#erreserbak"><small>Erreserbak</small>Da prenotare</a>
+    <a href="#garraioak"><small>Garraioak</small>Trasporti</a>
     <a href="#argibideak"><small>Argibideak</small>Info</a>
     <a href="#hiztegia"><small>Hiztegia</small>Parole</a>
     <button class="theme-btn" id="themeBtn" aria-label="Cambia tema">◐</button>
@@ -233,10 +256,93 @@ footer .eu{font-family:"Alfa Slab One",serif;font-size:22px;color:var(--ink);dis
     <div id="places"></div>
   </section>
 
+  <section id="gosariak">
+    <div class="sec-head"><h2>Gosariak</h2><span class="it">Le 10 migliori colazioni</span></div>
+    <p class="lead">Dal caffè storico alla specialty coffee. Molti aprono più tardi nei festivi: controllate gli orari.</p>
+    <div class="grid" id="breakfast"></div>
+  </section>
+
   <section id="erreserbak">
     <div class="sec-head"><h2>Erreserbak</h2><span class="it">Da prenotare / controllare</span></div>
     <p class="lead">Periodo natalizio: orari e chiusure possono cambiare. Meglio sentire i locali prima.</p>
     <div class="box"><ul class="check" id="todo"></ul></div>
+  </section>
+
+  <section id="garraioak">
+    <div class="sec-head"><h2>Garraioak</h2><span class="it">Come muoversi</span></div>
+    <p class="lead">Ensanche, Casco Viejo e Guggenheim si girano tutti a piedi. I mezzi servono per l'aeroporto, la funicolare di Artxanda e qualche tratta più lunga.</p>
+
+    <div class="tip">
+      <b class="k">Il consiglio: una tessera Barik a testa</b>
+      È la tessera ricaricabile dei trasporti di Bizkaia. Costa <b>3 €</b> e si compra alle macchinette del metro. Si ricarica con 10 € circa a testa, che per 4 giorni a piedi bastano. Ogni corsa costa meno del biglietto singolo.
+    </div>
+
+    <div class="cards2">
+      <div class="box">
+        <h3><span class="h-ico">🎫</span>Quale biglietto?</h3>
+        <ul>
+          <li><b>Barik</b>: vale su metro, tram, Bilbobus, Bizkaibus, Euskotren e funicolare di Artxanda.</li>
+          <li><b>App Barik</b>: con un telefono Android con NFC sostituisce la tessera.</li>
+          <li><b>Biglietto singolo</b>: si può fare, ma ogni corsa costa di più.</li>
+          <li><b>Multigiorno</b>: non c'è un abbonamento turistico di 2–3 giorni solo per i mezzi. Esiste la <b>Bilbao Bizkaia Card</b> (24, 48 o 72 ore), che unisce trasporti e sconti o ingressi nei musei. Conviene solo se fate molti musei: verificate prezzi e cosa include sul sito del turismo di Bilbao.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3><span class="h-ico">✈️</span>Aeroporto ↔ centro</h3>
+        <ul>
+          <li><b>Bizkaibus A3247</b>: circa 20 minuti, fermate Termibus, Gran Vía e Moyua. A bordo si paga anche con la <b>carta bancaria contactless</b>.</li>
+          <li><b>Taxi</b>: circa 25–30 €, comodo all'arrivo serale.</li>
+          <li>Il 29 partite dal centro <b>verso le 18:15</b>.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3><span class="h-ico">🚇</span>In città</h3>
+        <ul>
+          <li><b>Metro</b> (linee 1 e 2): le fermate più utili sono Moyua, Abando e Zazpikaleak/Casco Viejo. Si entra con la Barik.</li>
+          <li><b>Tram</b>: corre lungo la ría, comodo per andare dal Guggenheim al Casco Viejo.</li>
+          <li><b>Funicolare di Artxanda</b>: per salire a Txakoli Simón. La stazione a valle è dietro il Campo Volantín.</li>
+          <li><b>Taxi</b>: si trovano facilmente in centro.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3><span class="h-ico">🚆</span>Fuori città senza auto</h3>
+        <ul>
+          <li><b>Euskotren</b>: c'è una linea per Bermeo che passa da Gernika e Mundaka. È un'alternativa se non prendete l'auto.</li>
+          <li><b>Bus per San Sebastián</b>: partono dal Termibus e impiegano circa 1h20.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-head" style="margin-top:26px"><h2 style="font-size:26px">Autoa alokatu</h2><span class="it">Noleggio auto</span></div>
+    <div class="cards2">
+      <div class="box">
+        <h3><span class="h-ico">🏙️</span>In città, consigliato</h3>
+        <p>Per una sola giornata conviene ritirare in centro lunedì mattina. Così non pagate il parcheggio della notte, che in centro costa caro.</p>
+        <ul>
+          <li><b>Stazione di Abando</b>: c'è Sixt in Plaza Circular 2, con orario di ufficio 8–20 e consegna 24 ore. Anche Europcar indica un punto alla stazione.</li>
+        </ul>
+        <div class="links">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Sixt%20Bilbao%20Abando%20estaci%C3%B3n" target="_blank" rel="noopener">Sixt Abando ↗</a>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Europcar%20Bilbao%20estaci%C3%B3n" target="_blank" rel="noopener">Europcar stazione ↗</a>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=alquiler%20de%20coches%20Bilbao%20centro" target="_blank" rel="noopener">Altri in centro ↗</a>
+        </div>
+      </div>
+      <div class="box">
+        <h3><span class="h-ico">🛫</span>In aeroporto</h3>
+        <p>I banchi sono al <b>piano 0</b> del terminal: Avis, Hertz, Europcar, Enterprise, Sixt e altri. Conviene solo se ritirate all'arrivo o riconsegnate alla partenza.</p>
+        <div class="links">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=alquiler%20de%20coches%20Aeropuerto%20de%20Bilbao" target="_blank" rel="noopener">Noleggi in aeroporto ↗</a>
+        </div>
+      </div>
+      <div class="box">
+        <h3><span class="h-ico">💡</span>Da sapere</h3>
+        <ul>
+          <li>Confrontate i prezzi sui comparatori e controllate la franchigia.</li>
+          <li>Bilbao ha una zona a basse emissioni: le auto a noleggio recenti di solito sono in regola, ma chiedetelo al ritiro.</li>
+          <li>Per Gaztelugatxe e la costa partite presto: le giornate di dicembre sono corte.</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section id="argibideak">
@@ -248,22 +354,6 @@ footer .eu{font-family:"Alfa Slab One",serif;font-size:22px;color:var(--ink);dis
         <p class="flight-meta">Sab 26 dic · 16:35 → 19:15</p>
         <div class="flight"><span class="code">BIO</span><span class="line"></span><span class="code">NAP</span></div>
         <p class="flight-meta">Mar 29 dic · 20:10 → 22:35 · in aeroporto per le 19:00</p>
-      </div>
-      <div class="box">
-        <h3>Aeroporto ↔ centro</h3>
-        <ul>
-          <li><b>Bizkaibus A3247</b>: circa 20 min, fermate Termibus, Gran Vía, Moyua. Pochi euro.</li>
-          <li><b>Taxi</b>: circa 25–30 €, comodo all'arrivo serale.</li>
-          <li>Il 29 partite dal centro <b>verso le 18:15</b>.</li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>Muoversi in città</h3>
-        <ul>
-          <li>Centro e Casco Viejo si girano <b>a piedi</b>.</li>
-          <li><b>Metro</b> e tram per i tragitti più lunghi. Si paga anche con la carta contactless.</li>
-          <li><b>Funicolare di Artxanda</b> per Txakoli Simón e la vista sulla città.</li>
-        </ul>
       </div>
       <div class="box">
         <h3>Come funzionano i pintxos</h3>
@@ -386,14 +476,28 @@ const DAYS = [
     ]},
 ];
 
+// i = icona, k = tipo (food = ristorante, art = museo, car = auto, place = luogo)
 const TODO = [
-  {id:"t-simon", h:"Txakoli Simón", s:"Pranzo di domenica 27"},
-  {id:"t-txuleta", h:"Txuleta di martedì", s:"Amaren, Casa Rufo o Goizeko Izarra"},
-  {id:"t-car", h:"Noleggio auto per lunedì 28", s:"Ritiro in città o in aeroporto"},
-  {id:"t-gaztelu", h:"Gaztelugatxe", s:"Verificare se serve la prenotazione gratuita in inverno"},
-  {id:"t-gugg", h:"Biglietti Guggenheim", s:"Domenica 27 o martedì 29"},
-  {id:"t-orari", h:"Orari natalizi dei bar della lista", s:"Soprattutto per domenica sera e lunedì"},
-  {id:"t-bags", h:"Deposito bagagli del 29", s:"Se il check-out è al mattino"},
+  {id:"t-simon", i:"🍽️", k:"food", h:"Txakoli Simón", s:"Ristorante · pranzo di domenica 27"},
+  {id:"t-txuleta", i:"🍽️", k:"food", h:"Txuleta di martedì", s:"Ristorante · Amaren, Casa Rufo o Goizeko Izarra"},
+  {id:"t-gugg", i:"🎨", k:"art", h:"Biglietti Guggenheim", s:"Museo · domenica 27 o martedì 29"},
+  {id:"t-car", i:"🚗", k:"car", h:"Noleggio auto per lunedì 28", s:"Auto · ritiro in città o in aeroporto"},
+  {id:"t-gaztelu", i:"⛰️", k:"place", h:"Gaztelugatxe", s:"Luogo · verificare se serve la prenotazione gratuita in inverno"},
+  {id:"t-orari", i:"🕐", k:"food", h:"Orari natalizi dei bar della lista", s:"Bar · soprattutto per domenica sera e lunedì"},
+  {id:"t-bags", i:"🧳", k:"place", h:"Deposito bagagli del 29", s:"Se il check-out è al mattino"},
+];
+
+const GOSARIAK = [
+  {n:"Café Iruña", m:"caffè storico del 1903, colazione classica in un salone d'epoca"},
+  {n:"Cokoon Café", m:"specialty coffee e brunch, vicino al Guggenheim", q:"Cokoon Cafe Iparraguirre Bilbao"},
+  {n:"Sanwicoffee", m:"specialty coffee in centro, vicino alla zona dei musei"},
+  {n:"Pastelería Don Manuel", m:"una delle migliori pasticcerie per una colazione dolce", q:"Don Manuel pastelería Bilbao"},
+  {n:"Panko", m:"pane a lievito madre cotto nel forno a legna, colazioni e brunch", q:"Panko Bilbao"},
+  {n:"Cinnamon Coffeelab", m:"colazioni sane (uova e avocado), vicino ai giardini di Albia", q:"Cinnamon Coffee Lab Bilbao"},
+  {n:"Mami Lou", m:"torte buonissime, per chi vuole il dolce", q:"Mami Lou Bilbao"},
+  {n:"El Obrador de Bilbao", m:"panetteria e caffetteria, brunch nei weekend e nei festivi"},
+  {n:"Bihotz Café", m:"caffetteria accogliente, ottima per un caffè fatto bene"},
+  {n:"Happy River", m:"brunch dalle 10 sulla terrazza riscaldata affacciata sulla ría", q:"Happy River Bilbao"},
 ];
 
 const GLOSS = [
@@ -540,25 +644,64 @@ function renderPlaces(){
         </div>`).join("") + `</div></div>`;
   }
   document.getElementById("places").innerHTML = html || `<p class="lead">Li avete provati tutti. Zorionak! 🎉</p>`;
-  document.querySelectorAll("[data-done]").forEach(b => b.onclick = () => {
-    const n = b.dataset.done; state.done[n] = !state.done[n]; save(); renderPlaces(); renderDay();
-  });
+  bindDone();
   document.querySelectorAll("[data-book]").forEach(b => b.onclick = () => {
     const n = b.dataset.book; state.booked[n] = !state.booked[n]; save(); renderPlaces();
   });
 }
 
+function bindDone(){
+  document.querySelectorAll("[data-done]").forEach(b => b.onclick = () => {
+    const n = b.dataset.done; state.done[n] = !state.done[n]; save(); renderPlaces(); renderBreakfast(); renderDay();
+  });
+}
+
+/* ---------- COLAZIONI ---------- */
+function renderBreakfast(){
+  document.getElementById("breakfast").innerHTML = GOSARIAK.map((p, idx) => `
+    <div class="place ${state.done[p.n]?'done':''}">
+      <div class="pn"><span class="rank">${idx+1}</span>${esc(p.n)}</div>
+      <div class="pm">${esc(p.m)}</div>
+      <div class="row">
+        <button class="btn b-done" data-done="${esc(p.n)}" aria-pressed="${!!state.done[p.n]}">${state.done[p.n]?'✓ Provato':'Provato?'}</button>
+        <a class="btn" href="${mapUrl(p)}" target="_blank" rel="noopener">Mappa ↗</a>
+      </div>
+    </div>`).join("");
+  bindDone();
+}
+
+/* ---------- METEO LIVE (Open-Meteo, senza chiave) ---------- */
+function weatherIcon(c){
+  if (c === 0) return "☀️";
+  if (c <= 2) return "🌤️";
+  if (c === 3) return "☁️";
+  if (c <= 48) return "🌫️";
+  if (c <= 67 || (c >= 80 && c <= 82)) return "🌧️";
+  if (c <= 77 || c === 85 || c === 86) return "❄️";
+  return "⛈️";
+}
+fetch("https://api.open-meteo.com/v1/forecast?latitude=43.263&longitude=-2.935&current=temperature_2m,weather_code&timezone=Europe%2FMadrid")
+  .then(r => r.json())
+  .then(d => {
+    const c = d && d.current;
+    if (!c) return;
+    document.getElementById("meteoIco").textContent = weatherIcon(c.weather_code);
+    document.getElementById("meteoTxt").textContent = `${Math.round(c.temperature_2m)}° ora a Bilbao · Meteo live`;
+  })
+  .catch(() => {});
+
 /* ---------- TODO & GLOSSARIO ---------- */
 function renderTodo(){
   document.getElementById("todo").innerHTML = TODO.map(t => `
-    <li><input type="checkbox" id="${t.id}" ${state.todo[t.id]?'checked':''}>
-      <label for="${t.id}"><b>${esc(t.h)}</b><small>${esc(t.s)}</small></label></li>`).join("");
+    <li><span class="ico ${t.k}" aria-hidden="true">${t.i}</span>
+      <label for="${t.id}" style="flex:1"><b>${esc(t.h)}</b><small>${esc(t.s)}</small></label>
+      <input type="checkbox" id="${t.id}" ${state.todo[t.id]?'checked':''}></li>`).join("");
   document.querySelectorAll("#todo input").forEach(i => i.onchange = () => { state.todo[i.id] = i.checked; save(); });
 }
 document.getElementById("gloss").innerHTML = GLOSS.map(([w,t]) =>
   `<div class="word"><b>${esc(w)}</b><span>${esc(t)}</span></div>`).join("");
 
-renderTabs(); renderDay(); renderFilters(); renderPlaces(); renderTodo();
+renderTabs(); renderDay(); renderFilters(); renderPlaces(); renderBreakfast(); renderTodo();
 </script>
 </body>
 </html>
