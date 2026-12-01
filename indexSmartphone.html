@@ -65,7 +65,9 @@ main{padding:calc(var(--top) + var(--hdr) + 12px + 14px) 14px calc(var(--tab) + 
 .nojs .js-only{display:none!important}
 .nojs .view{display:block;margin-bottom:30px}
 .nojs .tabbar{display:none}
-.nojs main{padding-bottom:calc(var(--bot) + 24px)}
+.nojs main{padding-top:0;padding-bottom:calc(var(--bot) + 24px)}
+.nojs .hdr{transform:translateY(-200%)}
+.nojs .hero{padding-top:calc(var(--top) + 26px)}
 .nojs .ibtn.ok,.nojs .ibtn.bk,.nojs .check input{display:none}
 .notice{background:var(--blue-soft);border:1px solid rgba(31,78,140,.3);border-radius:14px;padding:10px 12px;font-size:14px;margin-bottom:14px}
 .sday{margin-bottom:18px}
@@ -94,6 +96,42 @@ h2.vt{font-family:"Alfa Slab One",serif;font-weight:400;font-size:30px;line-heig
 .cd .n{font-family:"Alfa Slab One",serif;font-size:26px;line-height:1}
 .cd .l{font-size:10px;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
 .cd .msg{font-weight:700;font-size:16px}
+
+/* COPERTINA (vista Giorni) */
+.hero{position:relative;overflow:hidden;background:var(--gorria);color:#fff;margin:0 -14px;padding:22px 16px 20px}
+.hero::before{content:"";position:absolute;inset:0;opacity:.09;background-image:radial-gradient(circle at 1px 1px,#fff 1.2px,transparent 1.4px);background-size:18px 18px;pointer-events:none}
+.hlaub{position:absolute;right:-90px;top:-70px;width:300px;height:300px;opacity:.1;pointer-events:none;animation:spin 90s linear infinite}
+.hlaub path,.hlaub use{fill:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.hlaub{animation:none}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.kick{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;opacity:.92}
+.htitle{font-family:"Alfa Slab One",serif;font-weight:400;font-size:clamp(46px,14vw,58px);line-height:1;margin:6px 0 6px}
+.hdate{font-size:16px;opacity:.95}
+.biglogo{width:clamp(124px,38vw,150px);height:auto;filter:drop-shadow(0 8px 16px rgba(60,0,10,.35))}
+.hwx{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:14px;text-decoration:none;color:#fff;font-weight:600;font-size:15px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px 6px 6px;min-height:44px}
+.hwx .i{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px;line-height:1}
+.hwx .arr{opacity:.8}
+.hcount{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.hbox{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 4px;text-align:center}
+.hbox .n{font-family:"Alfa Slab One",serif;font-size:26px;line-height:1.05;display:block}
+.hbox .l{font-size:10px;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.hcount .msg{grid-column:1/-1;font-weight:700;padding:6px 0}
+.hmantel{height:26px;margin:0 -14px 14px;background:linear-gradient(to bottom,var(--bg) 0 3px,var(--gorria) 3px 6px,var(--bg) 6px 8px,var(--gorria) 8px 10px,var(--bg) 10px 12px,var(--urdina) 12px 15px,var(--bg) 15px 17px,var(--berdea) 17px 19px,var(--bg) 19px 21px,var(--berdea) 21px 24px,var(--bg) 24px 26px)}
+.dlabel{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 2px 8px}
+.dlabel .slab{font-size:16px;text-transform:none;letter-spacing:0;color:var(--gorria-ink)}
+/* In copertina la barra compatta compare solo scorrendo */
+.hdr{transition:transform .25s ease}
+.at-hero .hdr{transform:translateY(-100%)}
+.at-hero.scrolled .hdr{transform:none}
+.at-hero main{padding-top:0}
+.at-hero .hero{padding-top:calc(var(--top) + 26px)}
+@media (max-height:700px){
+  .htitle{font-size:44px}
+  .biglogo{width:118px}
+  .hbox .n{font-size:22px}
+  .hero{padding-bottom:16px}
+}
 
 /* DAY PICKER */
 .days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
@@ -212,6 +250,7 @@ details[open] summary::after{transform:rotate(90deg)}
 <header class="hdr">
   <div class="hdr-in">
     <svg id="logoSvg" class="hlogo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="42" height="42" role="img" aria-label="Lui con la txapela e lei con i capelli mossi sulla funicolare di Artxanda">
+    <g id="logoArt">
       <defs>
         <g id="lui">
           <path d="M-20,42 L-20,25 Q-20,14 -8,13 L8,13 Q20,14 20,25 L20,42 Z" fill="#6E6A4C"/>
@@ -290,7 +329,7 @@ details[open] summary::after{transform:rotate(90deg)}
       <!-- ruote sul binario -->
       <circle cx="70" cy="190" r="7" fill="#1E1E24"/><circle cx="70" cy="190" r="2.5" fill="#D9D5CE"/>
       <circle cx="196" cy="142" r="7" fill="#1E1E24"/><circle cx="196" cy="142" r="2.5" fill="#D9D5CE"/>
-    </svg>
+    </g></svg>
     <div class="htxt"><div class="t">Bilbao</div><div class="s">26–29 dicembre 2026</div></div>
     <a class="wx" href="https://www.google.com/search?q=meteo+Bilbao" target="_blank" rel="noopener" aria-label="Meteo live di Bilbao su Google">
       <span class="i" id="wxI">🌦️</span><span id="wxT">Meteo</span>
@@ -301,9 +340,28 @@ details[open] summary::after{transform:rotate(90deg)}
 
 <main>
   <!-- GIORNI -->
-  <div class="notice nojs-only">Stai vedendo la <b>versione semplice</b> in un'unica pagina. Per l'app completa, con spunte e schede, aprila in <b>Safari</b> dal link del sito.</div>
   <section class="view" id="v-giorni" aria-label="Giorni">
-    <div class="cd js-only" id="cd"></div>
+    <div class="hero">
+      <svg class="hlaub" viewBox="-110 -110 220 220" aria-hidden="true">
+        <path id="arm" d="M0,0 A50,50 0 0,1 0,-100 A25,25 0 0,1 0,-50 A25,25 0 0,0 0,0Z"/>
+        <use href="#arm" transform="rotate(90)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(270)"/>
+      </svg>
+      <div class="hero-grid">
+        <div>
+          <div class="kick">Ongi etorri · Benvenuti</div>
+          <h1 class="htitle">Bilbao</h1>
+          <div class="hdate">26–29 dicembre 2026</div>
+        </div>
+        <svg class="biglogo" viewBox="0 0 260 260" role="img" aria-label="Lui con la txapela e lei con i capelli mossi sulla funicolare di Artxanda"><use href="#logoArt"/></svg>
+      </div>
+      <a class="hwx" href="https://www.google.com/search?q=meteo+Bilbao" target="_blank" rel="noopener" aria-label="Meteo live di Bilbao su Google">
+        <span class="i wxI">🌦️</span><span class="wxL">Meteo live</span><span class="arr">↗</span>
+      </a>
+      <div class="hcount js-only" id="cd"></div>
+    </div>
+    <div class="hmantel" aria-hidden="true"></div>
+    <div class="notice nojs-only">Stai vedendo la <b>versione semplice</b> in un'unica pagina. Per l'app completa, con spunte e schede, aprila in <b>Safari</b> dal link del sito.</div>
+    <div class="dlabel js-only"><span class="slab">Egunak</span> · scegli il giorno</div>
     <div class="days js-only" role="tablist" id="days"></div>
     <div id="day" class="js-only"></div>
     <div class="nojs-only">
@@ -813,9 +871,17 @@ function show(v){
   state.mview = v; save();
   $$(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
   $$(".tabbar button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === v));
+  document.body.classList.toggle("at-hero", v === "giorni");
   window.scrollTo(0, 0);
+  onScroll();
 }
 $$(".tabbar button").forEach(b => b.onclick = () => show(b.dataset.v));
+function onScroll(){
+  const hero = $(".hero");
+  const limit = hero ? hero.offsetHeight - 40 : 0;
+  document.body.classList.toggle("scrolled", window.scrollY > limit);
+}
+window.addEventListener("scroll", onScroll, {passive:true});
 
 /* ---------- COUNTDOWN ---------- */
 const DEPART = new Date("2026-12-26T16:35:00+01:00");
@@ -827,10 +893,8 @@ function tick(){
     const d = Math.floor(s / 86400); s %= 86400;
     const h = Math.floor(s / 3600); s %= 3600;
     const m = Math.floor(s / 60);
-    el.innerHTML = `<div><div class="k">Si parte tra</div><div class="nums">
-      <div><div class="n">${d}</div><div class="l">egun · giorni</div></div>
-      <div><div class="n">${h}</div><div class="l">ordu · ore</div></div>
-      <div><div class="n">${m}</div><div class="l">minutu</div></div></div></div>`;
+    el.innerHTML = [[d,"egun · giorni"],[h,"ordu · ore"],[m,"minutu"]]
+      .map(([n,l]) => `<div class="hbox"><span class="n">${n}</span><span class="l">${l}</span></div>`).join("");
   } else if (now < RETURN){
     el.innerHTML = `<div class="msg">Bilbon zaudete! Siete a Bilbao 🍷</div>`;
   } else {
@@ -953,8 +1017,11 @@ fetch("https://api.open-meteo.com/v1/forecast?latitude=43.263&longitude=-2.935&c
   .then(r => r.json())
   .then(d => {
     const c = d && d.current; if (!c) return;
-    $("#wxI").textContent = weatherIcon(c.weather_code);
-    $("#wxT").textContent = Math.round(c.temperature_2m) + "°";
+    const ico = weatherIcon(c.weather_code), t = Math.round(c.temperature_2m) + "°";
+    $("#wxI").textContent = ico;
+    $("#wxT").textContent = t;
+    $$(".wxI").forEach(e => e.textContent = ico);
+    $$(".wxL").forEach(e => e.textContent = t + " ora a Bilbao · Meteo live");
   }).catch(() => {});
 
 /* ---------- ICONA PER "AGGIUNGI A HOME" (dal logo) ---------- */
