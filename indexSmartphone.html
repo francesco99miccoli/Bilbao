@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" class="nojs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -57,8 +57,21 @@ button{font:inherit;color:inherit}
 .mantel{height:12px;background:linear-gradient(to bottom,var(--gorria) 0 2px,var(--bg) 2px 3px,var(--urdina) 3px 5px,var(--bg) 5px 6px,var(--berdea) 6px 8px,var(--bg) 8px 12px)}
 
 main{padding:calc(var(--top) + var(--hdr) + 12px + 14px) 14px calc(var(--tab) + var(--bot) + 24px)}
-.view{display:none;animation:fade .18s ease-out}
-.view.on{display:block}
+.js .view{display:none;animation:fade .18s ease-out}
+.js .view.on{display:block}
+/* Senza JavaScript (anteprima di iOS da File, WhatsApp, Mail): tutto in una pagina */
+.nojs-only{display:none}
+.nojs .nojs-only{display:block}
+.nojs .js-only{display:none!important}
+.nojs .view{display:block;margin-bottom:30px}
+.nojs .tabbar{display:none}
+.nojs main{padding-bottom:calc(var(--bot) + 24px)}
+.nojs .ibtn.ok,.nojs .ibtn.bk,.nojs .check input{display:none}
+.notice{background:var(--blue-soft);border:1px solid rgba(31,78,140,.3);border-radius:14px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+.sday{margin-bottom:18px}
+.sdt{font-family:"Alfa Slab One",serif;font-weight:400;font-size:15px;color:#fff;background:var(--gorria);display:inline-block;border-radius:10px;padding:4px 12px;margin:6px 0 6px}
+.sopt{font-weight:700;color:var(--berdea-ink);margin:12px 2px 6px}
+a.pin{text-decoration:none}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.view{animation:none}}
 h2.vt{font-family:"Alfa Slab One",serif;font-weight:400;font-size:30px;line-height:1.05;margin:6px 0 2px;color:var(--gorria-ink)}
@@ -288,33 +301,262 @@ details[open] summary::after{transform:rotate(90deg)}
 
 <main>
   <!-- GIORNI -->
+  <div class="notice nojs-only">Stai vedendo la <b>versione semplice</b> in un'unica pagina. Per l'app completa, con spunte e schede, aprila in <b>Safari</b> dal link del sito.</div>
   <section class="view" id="v-giorni" aria-label="Giorni">
-    <div class="cd" id="cd"></div>
-    <div class="days" role="tablist" id="days"></div>
-    <div id="day"></div>
+    <div class="cd js-only" id="cd"></div>
+    <div class="days js-only" role="tablist" id="days"></div>
+    <div id="day" class="js-only"></div>
+    <div class="nojs-only">
+      <h2 class="vt">Egunak</h2>
+      <p class="vs">Il programma giorno per giorno. Tocca 📍 per aprire il posto su Google Maps.</p>
+<div class="sday"><div class="sdt">Larunbata · Sab 26</div><div class="dhead"><h3>Iritsiera · Arrivo e primo giro</h3><p>Si atterra la sera: check-in veloce e subito nell'Ensanche per i primi pintxos.</p></div><div class="ev"><div class="tm">19:15</div><div><span class="tag trasporto">trasporto</span><p class="h">Atterraggio a Bilbao</p><p class="ds">Bus A3247 (circa 20 min) o taxi verso il centro.</p></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Aeropuerto%20de%20Bilbao" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">20:15</div><div><span class="tag trasporto">trasporto</span><p class="h">Check-in</p><p class="ds">Lasciate le valigie e uscite subito: i bar si riempiono presto.</p></div><div></div></div><div class="ev"><div class="tm">21:00</div><div><span class="tag pintxos">pintxos</span><p class="h">Primo giro di pintxos nell'Ensanche</p><p class="ds">Partenza con il txangurro di Globo, poi Joselinni e La Olla.</p><div class="chips"><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=Globo%20Bilbao" target="_blank" rel="noopener"><span class="dot"></span>Globo</a><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=La%20Vi%C3%B1a%20del%20Ensanche%20Bilbao" target="_blank" rel="noopener"><span class="dot"></span>La Viña del Ensanche</a><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=La%20Olla%20Bilbao" target="_blank" rel="noopener"><span class="dot"></span>La Olla</a></div></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Globo%20Bilbao" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">23:00</div><div><span class="tag copa">copa</span><p class="h">Una copa</p><p class="ds">In un locale storico bellissimo.</p><div class="chips"><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=Bar%20Antigua%20Cigarrer%C3%ADa%20Bilbao" target="_blank" rel="noopener"><span class="dot"></span>Bar Antigua Cigarrería</a></div></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Bar%20Antigua%20Cigarrer%C3%ADa%20Bilbao" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div></div>
+<div class="sday"><div class="sdt">Igandea · Dom 27</div><div class="dhead"><h3>Alde Zaharra · Casco Viejo e txuleta con vista</h3><p>La domenica mattina è il momento più vivo del Casco Viejo. La sera molti locali chiudono: meglio un pranzo abbondante.</p><div class="warn">Domenica sera molti bar e ristoranti chiudono: controllate gli orari.</div></div><div class="ev"><div class="tm">10:30</div><div><span class="tag visita">visita</span><p class="h">Casco Viejo e Siete Calles</p><p class="ds">Plaza Nueva la domenica mattina, con il mercatino e tanta gente del posto. Poi la Catedral de Santiago e il Mercado de la Ribera da fuori.</p></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Plaza%20Nueva%20Bilbao" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">12:30</div><div><span class="tag pintxos">pintxos</span><p class="h">Vermut della domenica</p><p class="ds">Vermut preparado e tortilla de chorizo.</p><div class="chips"><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Estoril%20Bilbao" target="_blank" rel="noopener"><span class="dot"></span>Café Estoril</a></div></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9%20Estoril%20Bilbao" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">14:00</div><div><span class="tag txuleta">txuleta</span><p class="h">Pranzo ad Artxanda</p><p class="ds">Funicolare fino in cima e txuleta con la città ai piedi. Da prenotare.</p><div class="chips"><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=Txakoli%20Simon%20Artxanda%20Bilbao" target="_blank" rel="noopener"><span class="dot"></span>Txakoli Simón</a></div></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Txakoli%20Simon%20Artxanda%20Bilbao" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">17:00</div><div><span class="tag visita">visita</span><p class="h">Guggenheim e la ría</p><p class="ds">Il museo (lunedì è chiuso), Puppy e Maman, poi la passeggiata fino al ponte Zubizuri.</p></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Museo%20Guggenheim%20Bilbao" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">20:00</div><div><span class="tag copa">copa</span><p class="h">Drink in terrazza</p><p class="ds">Davanti al Guggenheim illuminato.</p><div class="chips"><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=Hotel%20Bilbao%20Art%20rooftop" target="_blank" rel="noopener"><span class="dot"></span>Art Bilbao</a></div></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Bilbao%20Art%20rooftop" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">21:30</div><div><span class="tag pintxos">pintxos</span><p class="h">Cena leggera</p><p class="ds">Quello che trovate aperto: domenica sera la scelta è ridotta.</p></div><div></div></div></div>
+<div class="sday"><div class="sdt">Astelehena · Lun 28</div><div class="dhead"><h3>Autoz · Giornata in macchina</h3><p>Il giorno in cui Bilbao riposa: si esce in macchina. Scegliete un'opzione.</p><div class="warn">Lunedì molti locali di Bilbao sono chiusi: verificate anche quelli per la cena.</div></div><div class="sopt">Opzione A · Costa</div><div class="ev"><div class="tm">09:00</div><div><span class="tag auto">auto</span><p class="h">Ritiro auto e partenza</p><p class="ds">Circa 40 minuti verso la costa.</p></div><div></div></div><div class="ev"><div class="tm">10:00</div><div><span class="tag visita">visita</span><p class="h">San Juan de Gaztelugatxe</p><p class="ds">L'eremo sul mare, circa 240 gradini. Controllate se in inverno serve la prenotazione gratuita e com'è il meteo.</p></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=San%20Juan%20de%20Gaztelugatxe" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">13:30</div><div><span class="tag pintxos">pintxos</span><p class="h">Pranzo a Bermeo</p><p class="ds">Pesce al porto di pescatori.</p></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Puerto%20de%20Bermeo" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">15:30</div><div><span class="tag visita">visita</span><p class="h">Mundaka</p><p class="ds">Il paesino di surfisti affacciato sull'estuario di Urdaibai.</p></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Mundaka%2C%20Bizkaia" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">16:30</div><div><span class="tag visita">visita</span><p class="h">Gernika</p><p class="ds">L'albero di Gernika, la Casa de Juntas e il murale del Guernica.</p></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%81rbol%20de%20Gernika" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">18:30</div><div><span class="tag auto">auto</span><p class="h">Rientro a Bilbao</p><p class="ds">Riconsegna dell'auto.</p></div><div></div></div><div class="ev"><div class="tm">21:00</div><div><span class="tag pintxos">pintxos</span><p class="h">Cena con tortilla</p><p class="ds">Se aperti di lunedì.</p><div class="chips"><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=Txintxirri%20Bilbao" target="_blank" rel="noopener"><span class="dot"></span>Txintxirri</a><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=Huevo%20Frito%20Bilbao" target="_blank" rel="noopener"><span class="dot"></span>Huevo Frito</a></div></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Txintxirri%20Bilbao" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="sopt">Opzione B · Donostia</div><div class="ev"><div class="tm">09:00</div><div><span class="tag auto">auto</span><p class="h">Ritiro auto e partenza</p><p class="ds">Circa 1h15 fino a San Sebastián.</p></div><div></div></div><div class="ev"><div class="tm">10:30</div><div><span class="tag visita">visita</span><p class="h">La Concha e Monte Igueldo</p><p class="ds">Passeggiata lungo la baia e funicolare per il panorama.</p></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Playa%20de%20La%20Concha%2C%20San%20Sebasti%C3%A1n" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">13:30</div><div><span class="tag pintxos">pintxos</span><p class="h">Pintxos nella Parte Vieja</p><p class="ds">Anche qui alcuni bar riposano di lunedì: controllate prima.</p></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Parte%20Vieja%2C%20San%20Sebasti%C3%A1n" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">16:30</div><div><span class="tag visita">visita</span><p class="h">Getaria</p><p class="ds">Il borgo marinaro del txakoli, sulla via del ritorno.</p></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Getaria%2C%20Gipuzkoa" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">19:00</div><div><span class="tag auto">auto</span><p class="h">Rientro a Bilbao</p><p class="ds">Riconsegna dell'auto.</p></div><div></div></div><div class="ev"><div class="tm">21:00</div><div><span class="tag pintxos">pintxos</span><p class="h">Cena con tortilla</p><p class="ds">Se aperti di lunedì.</p><div class="chips"><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=Txintxirri%20Bilbao" target="_blank" rel="noopener"><span class="dot"></span>Txintxirri</a><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=Huevo%20Frito%20Bilbao" target="_blank" rel="noopener"><span class="dot"></span>Huevo Frito</a></div></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Txintxirri%20Bilbao" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div></div>
+<div class="sday"><div class="sdt">Asteartea · Mar 29</div><div class="dhead"><h3>Agur · Ultimo giorno</h3><p>Mattina di cultura, pranzo importante, ultimo giro e poi in aeroporto.</p></div><div class="ev"><div class="tm">10:00</div><div><span class="tag visita">visita</span><p class="h">Guggenheim o Azkuna Zentroa</p><p class="ds">Se il museo l'avete già visto: Azkuna Zentroa e il Mercado de la Ribera.</p></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Museo%20Guggenheim%20Bilbao" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">13:30</div><div><span class="tag txuleta">txuleta</span><p class="h">Pranzo: la grande txuleta</p><p class="ds">Il gran finale. In alternativa un menú del día da Bilbao Berria o La Pizarra.</p><div class="chips"><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=Amaren%20restaurante%20Bilbao" target="_blank" rel="noopener"><span class="dot"></span>Amaren</a><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=Casa%20Rufo%20Bilbao" target="_blank" rel="noopener"><span class="dot"></span>Casa Rufo</a><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=Goizeko%20Izarra%20Bilbao" target="_blank" rel="noopener"><span class="dot"></span>Goizeko Izarra</a></div></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Amaren%20restaurante%20Bilbao" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">16:00</div><div><span class="tag pintxos">pintxos</span><p class="h">Ultimo giro di pintxos</p><p class="ds">I pintxos che mancano all'appello.</p><div class="chips"><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=El%20Sacacorchos%20Bilbao" target="_blank" rel="noopener"><span class="dot"></span>El Sacacorchos</a><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=La%20Pizarra%20Brasa%20y%20Barra%20Bilbao" target="_blank" rel="noopener"><span class="dot"></span>La Pizarra Brasa y Barra</a><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=Hambueyser%C3%ADa%20Amaren%20Bilbao" target="_blank" rel="noopener"><span class="dot"></span>Hambueysería Amaren</a></div></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=El%20Sacacorchos%20Bilbao" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">17:30</div><div><span class="tag copa">copa</span><p class="h">Brindisi finale</p><p class="ds">Topa!</p><div class="chips"><a class="pchip " href="https://www.google.com/maps/search/?api=1&query=Yandiola%20Azkuna%20Zentroa%20Bilbao" target="_blank" rel="noopener"><span class="dot"></span>Terraza de Yandiola</a></div></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Yandiola%20Azkuna%20Zentroa%20Bilbao" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div><div class="ev"><div class="tm">18:15</div><div><span class="tag trasporto">trasporto</span><p class="h">Verso l'aeroporto</p><p class="ds">Volo BIO → NAP alle 20:10.</p></div><a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Aeropuerto%20de%20Bilbao" target="_blank" rel="noopener" aria-label="Apri su Google Maps">📍</a></div></div>
+
+    </div>
   </section>
 
   <!-- MANGIARE -->
   <section class="view" id="v-mangiare" aria-label="Dove mangiare">
     <h2 class="vt">Jatetxeak</h2>
-    <p class="vs">Pintxos, txuleta, tortillas e copas. Segna quelli <b>provati ✓</b> e <b>prenotati 🔖</b>.</p>
-    <div class="prog"><div class="bar"><i id="barF"></i></div><b id="barT">0 / 0</b></div>
-    <div class="filters" id="filters"></div>
-    <div id="places"></div>
+    <p class="vs">Pintxos, txuleta, tortillas e copas.<span class="js-only" style="display:inline"> Segna quelli <b>provati ✓</b> e <b>prenotati 🔖</b>.</span></p>
+    <div class="prog js-only"><div class="bar"><i id="barF"></i></div><b id="barT">0 / 0</b></div>
+    <div class="filters js-only" id="filters"></div>
+    <div id="places">
+<div class="cat">Pintxos</div><div class="list"><div class="row ">
+    <div class="info"><div class="pn">Globo</div><div class="pm">pintxo de txangurro (imprescindibile)</div></div>
+    <button class="ibtn ok" data-done="Globo" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Globo" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Globo%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Globo su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">La Olla</div><div class="pm">quello di txuleta e quello di bacalao ahumado</div></div>
+    <button class="ibtn ok" data-done="La Olla" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="La Olla" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Olla%20Bilbao" target="_blank" rel="noopener" aria-label="Apri La Olla su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">Café Estoril</div><div class="pm">vermut preparado e tortilla de chorizo</div></div>
+    <button class="ibtn ok" data-done="Café Estoril" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Café Estoril" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9%20Estoril%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Café Estoril su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">La Viña del Ensanche</div><div class="pm">El Joselinni</div></div>
+    <button class="ibtn ok" data-done="La Viña del Ensanche" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="La Viña del Ensanche" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Vi%C3%B1a%20del%20Ensanche%20Bilbao" target="_blank" rel="noopener" aria-label="Apri La Viña del Ensanche su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">Hambueysería Amaren</div><div class="pm">la mini hamburguesa</div></div>
+    <button class="ibtn ok" data-done="Hambueysería Amaren" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Hambueysería Amaren" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Hambueyser%C3%ADa%20Amaren%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Hambueysería Amaren su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">La Pizarra Brasa y Barra</div><div class="pm">il nigiri de txuleta</div></div>
+    <button class="ibtn ok" data-done="La Pizarra Brasa y Barra" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="La Pizarra Brasa y Barra" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Pizarra%20Brasa%20y%20Barra%20Bilbao" target="_blank" rel="noopener" aria-label="Apri La Pizarra Brasa y Barra su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">El Sacacorchos</div><div class="pm">pintxo de atún</div></div>
+    <button class="ibtn ok" data-done="El Sacacorchos" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="El Sacacorchos" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=El%20Sacacorchos%20Bilbao" target="_blank" rel="noopener" aria-label="Apri El Sacacorchos su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">Txintxirri</div><div class="pm">tortilla famosissima e alcachofas brutali</div></div>
+    <button class="ibtn ok" data-done="Txintxirri" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Txintxirri" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Txintxirri%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Txintxirri su Google Maps">📍</a>
+  </div></div><div class="cat">Raciones &amp; menú</div><div class="list"><div class="row ">
+    <div class="info"><div class="pn">Bilbao Berria</div><div class="pm">un classico</div></div>
+    <button class="ibtn ok" data-done="Bilbao Berria" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Bilbao Berria" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Bilbao%20Berria%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Bilbao Berria su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">La Pizarra</div><div class="pm">raciones e menú del día</div></div>
+    <button class="ibtn ok" data-done="La Pizarra" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="La Pizarra" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Pizarra%20Bilbao" target="_blank" rel="noopener" aria-label="Apri La Pizarra su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">Monocromo</div><div class="pm">raciones e menú del día</div></div>
+    <button class="ibtn ok" data-done="Monocromo" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Monocromo" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Monocromo%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Monocromo su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">Ambigú</div><div class="pm">raciones e menú del día</div></div>
+    <button class="ibtn ok" data-done="Ambigú" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Ambigú" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Ambig%C3%BA%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Ambigú su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">Las Cepas</div><div class="pm">raciones e menú del día</div></div>
+    <button class="ibtn ok" data-done="Las Cepas" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Las Cepas" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Las%20Cepas%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Las Cepas su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">La Viña del Ensanche</div><div class="pm">anche a tavola, non solo al banco</div></div>
+    <button class="ibtn ok" data-done="La Viña del Ensanche" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="La Viña del Ensanche" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Vi%C3%B1a%20del%20Ensanche%20Bilbao" target="_blank" rel="noopener" aria-label="Apri La Viña del Ensanche su Google Maps">📍</a>
+  </div></div><div class="cat">Txuleta</div><div class="list"><div class="row ">
+    <div class="info"><div class="pn">Amaren</div><div class="pm">txuleta de buey, brutale ma cara</div></div>
+    <button class="ibtn ok" data-done="Amaren" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Amaren" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Amaren%20restaurante%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Amaren su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">Goizeko Izarra</div><div class="pm">classico</div></div>
+    <button class="ibtn ok" data-done="Goizeko Izarra" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Goizeko Izarra" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Goizeko%20Izarra%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Goizeko Izarra su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">Txakoli Simón</div><div class="pm">classico, sul monte Artxanda</div></div>
+    <button class="ibtn ok" data-done="Txakoli Simón" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Txakoli Simón" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Txakoli%20Simon%20Artxanda%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Txakoli Simón su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">Casa Rufo</div><div class="pm">classico</div></div>
+    <button class="ibtn ok" data-done="Casa Rufo" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Casa Rufo" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Casa%20Rufo%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Casa Rufo su Google Maps">📍</a>
+  </div></div><div class="cat">Tortillas</div><div class="list"><div class="row ">
+    <div class="info"><div class="pn">Aitxu</div><div class="pm">tortilla famosa</div></div>
+    <button class="ibtn ok" data-done="Aitxu" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Aitxu" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Aitxu%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Aitxu su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">Huevo Frito</div><div class="pm">tortilla famosa</div></div>
+    <button class="ibtn ok" data-done="Huevo Frito" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Huevo Frito" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Huevo%20Frito%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Huevo Frito su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">Txintxirri</div><div class="pm">tortilla famosa</div></div>
+    <button class="ibtn ok" data-done="Txintxirri" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Txintxirri" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Txintxirri%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Txintxirri su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">Mr Marvelous</div><div class="pm">tortilla famosa</div></div>
+    <button class="ibtn ok" data-done="Mr Marvelous" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Mr Marvelous" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Mr%20Marvelous%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Mr Marvelous su Google Maps">📍</a>
+  </div></div><div class="cat">Copas</div><div class="list"><div class="row ">
+    <div class="info"><div class="pn">Art Bilbao</div><div class="pm">terrazza all'ultimo piano con vista sul Guggenheim</div></div>
+    <button class="ibtn ok" data-done="Art Bilbao" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Art Bilbao" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Bilbao%20Art%20rooftop" target="_blank" rel="noopener" aria-label="Apri Art Bilbao su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">Bar Antigua Cigarrería</div><div class="pm">locale antico bellissimo</div></div>
+    <button class="ibtn ok" data-done="Bar Antigua Cigarrería" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Bar Antigua Cigarrería" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Bar%20Antigua%20Cigarrer%C3%ADa%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Bar Antigua Cigarrería su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn">Terraza de Yandiola</div><div class="pm">terrazza su Azkuna Zentroa</div></div>
+    <button class="ibtn ok" data-done="Terraza de Yandiola" aria-pressed="false" aria-label="Provato">✓</button>
+    <button class="ibtn bk" data-book="Terraza de Yandiola" aria-pressed="false" aria-label="Prenotato">🔖</button>
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Yandiola%20Azkuna%20Zentroa%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Terraza de Yandiola su Google Maps">📍</a>
+  </div></div>
+
+    </div>
   </section>
 
   <!-- COLAZIONI -->
   <section class="view" id="v-colazioni" aria-label="Colazioni">
     <h2 class="vt">Gosariak</h2>
     <p class="vs">Le 10 migliori colazioni. Nei festivi molti aprono più tardi: controllate gli orari.</p>
-    <div class="list" id="breakfast"></div>
+    <div class="list" id="breakfast">
+<div class="row ">
+    <div class="info"><div class="pn"><span class="rank">1</span>Café Iruña</div><div class="pm">caffè storico del 1903, colazione classica in un salone d'epoca</div></div>
+    <button class="ibtn ok" data-done="Café Iruña" aria-pressed="false" aria-label="Provato">✓</button>
+    
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9%20Iru%C3%B1a%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Café Iruña su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn"><span class="rank">2</span>Cokoon Café</div><div class="pm">specialty coffee e brunch, vicino al Guggenheim</div></div>
+    <button class="ibtn ok" data-done="Cokoon Café" aria-pressed="false" aria-label="Provato">✓</button>
+    
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Cokoon%20Cafe%20Iparraguirre%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Cokoon Café su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn"><span class="rank">3</span>Sanwicoffee</div><div class="pm">specialty coffee in centro, vicino alla zona dei musei</div></div>
+    <button class="ibtn ok" data-done="Sanwicoffee" aria-pressed="false" aria-label="Provato">✓</button>
+    
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Sanwicoffee%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Sanwicoffee su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn"><span class="rank">4</span>Pastelería Don Manuel</div><div class="pm">una delle migliori pasticcerie per una colazione dolce</div></div>
+    <button class="ibtn ok" data-done="Pastelería Don Manuel" aria-pressed="false" aria-label="Provato">✓</button>
+    
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Don%20Manuel%20pasteler%C3%ADa%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Pastelería Don Manuel su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn"><span class="rank">5</span>Panko</div><div class="pm">pane a lievito madre cotto nel forno a legna, colazioni e brunch</div></div>
+    <button class="ibtn ok" data-done="Panko" aria-pressed="false" aria-label="Provato">✓</button>
+    
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Panko%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Panko su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn"><span class="rank">6</span>Cinnamon Coffeelab</div><div class="pm">colazioni sane (uova e avocado), vicino ai giardini di Albia</div></div>
+    <button class="ibtn ok" data-done="Cinnamon Coffeelab" aria-pressed="false" aria-label="Provato">✓</button>
+    
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Cinnamon%20Coffee%20Lab%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Cinnamon Coffeelab su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn"><span class="rank">7</span>Mami Lou</div><div class="pm">torte buonissime, per chi vuole il dolce</div></div>
+    <button class="ibtn ok" data-done="Mami Lou" aria-pressed="false" aria-label="Provato">✓</button>
+    
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Mami%20Lou%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Mami Lou su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn"><span class="rank">8</span>El Obrador de Bilbao</div><div class="pm">panetteria e caffetteria, brunch nei weekend e nei festivi</div></div>
+    <button class="ibtn ok" data-done="El Obrador de Bilbao" aria-pressed="false" aria-label="Provato">✓</button>
+    
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=El%20Obrador%20de%20Bilbao%20Bilbao" target="_blank" rel="noopener" aria-label="Apri El Obrador de Bilbao su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn"><span class="rank">9</span>Bihotz Café</div><div class="pm">caffetteria accogliente, ottima per un caffè fatto bene</div></div>
+    <button class="ibtn ok" data-done="Bihotz Café" aria-pressed="false" aria-label="Provato">✓</button>
+    
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Bihotz%20Caf%C3%A9%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Bihotz Café su Google Maps">📍</a>
+  </div><div class="row ">
+    <div class="info"><div class="pn"><span class="rank">10</span>Happy River</div><div class="pm">brunch dalle 10 sulla terrazza riscaldata affacciata sulla ría</div></div>
+    <button class="ibtn ok" data-done="Happy River" aria-pressed="false" aria-label="Provato">✓</button>
+    
+    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&amp;query=Happy%20River%20Bilbao" target="_blank" rel="noopener" aria-label="Apri Happy River su Google Maps">📍</a>
+  </div>
+
+    </div>
   </section>
 
   <!-- PRENOTA -->
   <section class="view" id="v-prenota" aria-label="Da prenotare">
     <h2 class="vt">Erreserbak</h2>
     <p class="vs">Da prenotare o controllare. Periodo natalizio: orari e chiusure possono cambiare.</p>
-    <div class="list check" id="todo"></div>
+    <div class="list check" id="todo">
+
+    <div class="row"><label for="t-simon">
+      <span class="ico food" aria-hidden="true">🍽️</span>
+      <span style="flex:1;min-width:0"><b>Txakoli Simón</b><small>Ristorante · pranzo di domenica 27</small></span>
+      <input type="checkbox" id="t-simon">
+    </label></div>
+    <div class="row"><label for="t-txuleta">
+      <span class="ico food" aria-hidden="true">🍽️</span>
+      <span style="flex:1;min-width:0"><b>Txuleta di martedì</b><small>Ristorante · Amaren, Casa Rufo o Goizeko Izarra</small></span>
+      <input type="checkbox" id="t-txuleta">
+    </label></div>
+    <div class="row"><label for="t-gugg">
+      <span class="ico art" aria-hidden="true">🎨</span>
+      <span style="flex:1;min-width:0"><b>Biglietti Guggenheim</b><small>Museo · domenica 27 o martedì 29</small></span>
+      <input type="checkbox" id="t-gugg">
+    </label></div>
+    <div class="row"><label for="t-car">
+      <span class="ico car" aria-hidden="true">🚗</span>
+      <span style="flex:1;min-width:0"><b>Noleggio auto per lunedì 28</b><small>Auto · ritiro in città o in aeroporto</small></span>
+      <input type="checkbox" id="t-car">
+    </label></div>
+    <div class="row"><label for="t-gaztelu">
+      <span class="ico place" aria-hidden="true">⛰️</span>
+      <span style="flex:1;min-width:0"><b>Gaztelugatxe</b><small>Luogo · serve la prenotazione gratuita in inverno?</small></span>
+      <input type="checkbox" id="t-gaztelu">
+    </label></div>
+    <div class="row"><label for="t-orari">
+      <span class="ico food" aria-hidden="true">🕐</span>
+      <span style="flex:1;min-width:0"><b>Orari natalizi dei bar</b><small>Bar · soprattutto domenica sera e lunedì</small></span>
+      <input type="checkbox" id="t-orari">
+    </label></div>
+    <div class="row"><label for="t-bags">
+      <span class="ico place" aria-hidden="true">🧳</span>
+      <span style="flex:1;min-width:0"><b>Deposito bagagli del 29</b><small>Se il check-out è al mattino</small></span>
+      <input type="checkbox" id="t-bags">
+    </label></div>
+
+    </div>
   </section>
 
   <!-- INFO -->
@@ -398,7 +640,10 @@ details[open] summary::after{transform:rotate(90deg)}
     </details>
     <details>
       <summary><span class="si">🗣️</span>Parole in euskera</summary>
-      <div class="dbody"><div class="gloss" id="gloss"></div></div>
+      <div class="dbody"><div class="gloss" id="gloss">
+<div class="word"><b>Kaixo</b><span>ciao</span></div><div class="word"><b>Egun on</b><span>buongiorno</span></div><div class="word"><b>Gabon</b><span>buonasera</span></div><div class="word"><b>Eskerrik asko</b><span>grazie mille</span></div><div class="word"><b>Mesedez</b><span>per favore</span></div><div class="word"><b>Agur</b><span>arrivederci</span></div><div class="word"><b>Topa!</b><span>cin cin!</span></div><div class="word"><b>Kontua, mesedez</b><span>il conto, per favore</span></div><div class="word"><b>Txikito</b><span>bicchierino di vino</span></div><div class="word"><b>Zurito</b><span>birra piccola</span></div><div class="word"><b>Txakoli</b><span>bianco frizzante basco</span></div><div class="word"><b>Gilda</b><span>acciuga, oliva e guindilla</span></div><div class="word"><b>Txangurro</b><span>granseola</span></div><div class="word"><b>Txuleta</b><span>costata alla brace</span></div>
+
+      </div></div>
     </details>
 
     <div class="foot">
@@ -421,6 +666,7 @@ details[open] summary::after{transform:rotate(90deg)}
 </nav>
 
 <script>
+document.documentElement.className = "js";
 /* ---------- DATI (uguali alla versione completa) ---------- */
 const PLACES = [
   {n:"Globo", c:"pintxos", m:"pintxo de txangurro (imprescindibile)"},
