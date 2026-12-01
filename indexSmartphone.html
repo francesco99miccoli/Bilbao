@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bilbao · Abendua 2026</title>
+<meta name="description" content="Bilbao 26–29 dicembre 2026: versione smartphone dell'itinerario.">
+<meta name="theme-color" content="#C8102E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bilbao">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-110 -110 220 220'%3E%3Cg fill='%23C8102E'%3E%3Cpath id='a' d='M0,0 A50,50 0 0,1 0,-100 A25,25 0 0,1 0,-50 A25,25 0 0,0 0,0Z'/%3E%3Cuse href='%23a' transform='rotate(90)'/%3E%3Cuse href='%23a' transform='rotate(180)'/%3E%3Cuse href='%23a' transform='rotate(270)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gorria:#C8102E; --gorria-ink:#A50D25; --berdea:#00843D; --berdea-ink:#00703A; --urdina:#1F4E8C;
+  --bg:#FBF7EF; --card:#FFFFFF; --ink:#1D1A17; --muted:#6B6259; --line:#E7DFD2; --chip:#F3ECE0;
+  --red-soft:rgba(200,16,46,.10); --green-soft:rgba(0,132,61,.12); --blue-soft:rgba(31,78,140,.12);
+  --shadow:0 1px 2px rgba(40,25,10,.06),0 4px 14px rgba(40,25,10,.06);
+  --top:env(safe-area-inset-top,0px); --bot:env(safe-area-inset-bottom,0px);
+  --hdr:56px; --tab:58px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161311; --card:#221D1A; --ink:#F3ECE2; --muted:#B3A899; --line:#3A322C; --chip:#2D2622;
+    --gorria-ink:#FF7083; --berdea-ink:#3CC77E;
+    --red-soft:rgba(255,90,110,.14); --green-soft:rgba(60,199,126,.14); --blue-soft:rgba(110,160,230,.16);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161311; --card:#221D1A; --ink:#F3ECE2; --muted:#B3A899; --line:#3A322C; --chip:#2D2622;
+  --gorria-ink:#FF7083; --berdea-ink:#3CC77E;
+  --red-soft:rgba(255,90,110,.14); --green-soft:rgba(60,199,126,.14); --blue-soft:rgba(110,160,230,.16);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Work Sans",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.slab{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;letter-spacing:.01em}
+
+/* HEADER */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--gorria);color:#fff;padding-top:var(--top)}
+.hdr-in{height:var(--hdr);display:flex;align-items:center;gap:10px;padding:0 14px}
+.hlogo{width:42px;height:42px;flex:0 0 auto;filter:drop-shadow(0 2px 4px rgba(60,0,10,.35))}
+.htxt{flex:1;min-width:0;line-height:1.1}
+.htxt .t{font-family:"Alfa Slab One",serif;font-size:22px}
+.htxt .s{font-size:12px;opacity:.9;letter-spacing:.04em}
+.wx{display:flex;align-items:center;gap:6px;text-decoration:none;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 10px 6px 6px;font-weight:700;font-size:15px;min-height:40px}
+.wx .i{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:17px;line-height:1}
+.mantel{height:12px;background:linear-gradient(to bottom,var(--gorria) 0 2px,var(--bg) 2px 3px,var(--urdina) 3px 5px,var(--bg) 5px 6px,var(--berdea) 6px 8px,var(--bg) 8px 12px)}
+
+main{padding:calc(var(--top) + var(--hdr) + 12px + 14px) 14px calc(var(--tab) + var(--bot) + 24px)}
+.view{display:none;animation:fade .18s ease-out}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}}
+h2.vt{font-family:"Alfa Slab One",serif;font-weight:400;font-size:30px;line-height:1.05;margin:6px 0 2px;color:var(--gorria-ink)}
+.vs{color:var(--muted);font-size:14px;margin:0 0 14px}
+.vs b{color:var(--ink)}
+
+/* TAB BAR */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--bot);display:grid;grid-template-columns:repeat(5,1fr)}
+.tabbar button{border:0;background:none;height:var(--tab);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;position:relative}
+.tabbar .ti{font-size:22px;line-height:1;filter:grayscale(1);opacity:.75}
+.tabbar button[aria-selected="true"]{color:var(--gorria-ink)}
+.tabbar button[aria-selected="true"] .ti{filter:none;opacity:1}
+.tabbar button[aria-selected="true"]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--gorria)}
+
+/* COUNTDOWN */
+.cd{background:var(--gorria);color:#fff;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:14px;position:relative;overflow:hidden}
+.cd::after{content:"";position:absolute;inset:0;opacity:.1;background-image:radial-gradient(circle at 1px 1px,#fff 1.2px,transparent 1.4px);background-size:16px 16px;pointer-events:none}
+.cd .k{font-size:11px;text-transform:uppercase;letter-spacing:.12em;opacity:.9;font-weight:600}
+.cd .nums{display:flex;gap:14px;margin-top:2px}
+.cd .n{font-family:"Alfa Slab One",serif;font-size:26px;line-height:1}
+.cd .l{font-size:10px;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.cd .msg{font-weight:700;font-size:16px}
+
+/* DAY PICKER */
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.day{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 2px 7px;text-align:center;cursor:pointer;min-height:64px}
+.day .eu{display:block;font-family:"Alfa Slab One",serif;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day .num{display:block;font-family:"Alfa Slab One",serif;font-size:24px;line-height:1.05;color:var(--gorria-ink)}
+.day .d{display:block;font-size:11px;color:var(--muted)}
+.day[aria-selected="true"]{background:var(--gorria);border-color:var(--gorria);color:#fff}
+.day[aria-selected="true"] .num,.day[aria-selected="true"] .d{color:#fff}
+.day .today{display:inline-block;margin-top:2px;font-size:9px;font-weight:700;background:var(--berdea);color:#fff;border-radius:999px;padding:1px 6px}
+
+.dhead{margin:4px 2px 10px}
+.dhead h3{font-family:"Alfa Slab One",serif;font-weight:400;font-size:21px;line-height:1.15;margin:0 0 4px}
+.dhead p{margin:0;color:var(--muted);font-size:15px}
+.warn{margin-top:10px;font-size:14px;background:var(--red-soft);border-left:4px solid var(--gorria);padding:8px 12px;border-radius:0 10px 10px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
+.opts button{border:2px solid var(--berdea);background:transparent;border-radius:12px;padding:9px 6px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
+.opts button[aria-pressed="true"]{background:var(--berdea);color:#fff}
+
+/* EVENTS */
+.ev{display:grid;grid-template-columns:50px 1fr auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px;box-shadow:var(--shadow)}
+.ev.map{cursor:pointer}
+.ev.map:active{transform:scale(.985);background:var(--chip)}
+.ev .tm{font-family:"Alfa Slab One",serif;font-size:15px;color:var(--gorria-ink);padding-top:1px}
+.ev .h{font-weight:700;margin:0 0 2px;line-height:1.25}
+.ev .ds{margin:0;color:var(--muted);font-size:14px}
+.ev .pin{width:34px;height:34px;border-radius:50%;background:var(--red-soft);display:grid;place-items:center;font-size:16px;margin-top:-2px}
+.tag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:999px;background:var(--chip);color:var(--muted);margin-bottom:4px}
+.tag.pintxos{background:var(--red-soft);color:var(--gorria-ink)}
+.tag.txuleta{background:rgba(181,85,44,.16);color:#B5552C}
+.tag.visita{background:var(--blue-soft);color:#4C7EC2}
+.tag.copa{background:rgba(122,62,157,.16);color:#A26BC4}
+.tag.trasporto,.tag.auto{background:var(--green-soft);color:var(--berdea-ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pchip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 11px;min-height:34px}
+.pchip .dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.pchip.done .dot{background:var(--berdea)}
+
+/* PLACES LIST */
+.prog{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.bar{flex:1;height:10px;background:var(--chip);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--gorria) 0 12px,var(--berdea) 12px 24px);transition:width .3s}
+.prog b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:15px;white-space:nowrap}
+.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;min-height:40px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat{font-family:"Alfa Slab One",serif;font-weight:400;font-size:17px;margin:16px 2px 8px;display:flex;align-items:center;gap:8px}
+.cat::before{content:"";width:11px;height:11px;border-radius:2px;background:var(--gorria);transform:rotate(45deg)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row.done{background:var(--green-soft)}
+.row .info{flex:1;min-width:0}
+.row .pn{font-weight:700;line-height:1.25}
+.row .rank{font-family:"Alfa Slab One",serif;color:var(--gorria-ink);margin-right:6px}
+.row .pm{font-size:13px;color:var(--muted);line-height:1.3;margin-top:1px}
+.ibtn{flex:0 0 auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;font-size:18px;cursor:pointer;text-decoration:none;padding:0}
+.ibtn.ok[aria-pressed="true"]{background:var(--berdea);border-color:var(--berdea);color:#fff}
+.ibtn.bk[aria-pressed="true"]{background:var(--urdina);border-color:var(--urdina);color:#fff}
+.ibtn.ok{font-weight:700}
+
+/* CHECKLIST */
+.check .ico{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--chip)}
+.check .ico.food{background:var(--red-soft)} .check .ico.art{background:var(--blue-soft)}
+.check .ico.car{background:var(--green-soft)} .check .ico.place{background:rgba(201,134,43,.18)}
+.check label{flex:1;min-width:0;cursor:pointer;display:flex;align-items:center;gap:12px;padding:4px 0;min-height:52px}
+.check label small{display:block;color:var(--muted);font-size:13px;line-height:1.3}
+.check input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);margin:0;display:grid;place-items:center;cursor:pointer;background:var(--bg)}
+.check input:checked{background:var(--berdea);border-color:var(--berdea)}
+.check input:checked::after{content:"✓";color:#fff;font-weight:700;font-size:16px}
+
+/* INFO */
+.tip{background:var(--green-soft);border:1px solid rgba(0,132,61,.3);border-radius:16px;padding:12px 14px;margin-bottom:10px;font-size:15px}
+.tip b.k{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:17px;color:var(--berdea-ink);margin-bottom:2px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;box-shadow:var(--shadow);overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 14px;font-weight:700;cursor:pointer;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary .si{font-size:20px;width:28px;text-align:center}
+summary::after{content:"›";margin-left:auto;font-size:22px;color:var(--muted);transition:transform .2s;line-height:1}
+details[open] summary::after{transform:rotate(90deg)}
+.dbody{padding:0 14px 14px;font-size:15px}
+.dbody ul{margin:0;padding-left:18px}
+.dbody li{margin:6px 0}
+.dbody p{margin:0 0 8px}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.lbtn{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+.flight{display:flex;align-items:center;gap:10px;font-weight:600}
+.flight .code{font-family:"Alfa Slab One",serif;font-size:20px}
+.flight .ln{flex:1;border-top:2px dashed var(--line);position:relative}
+.flight .ln::after{content:"✈";position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:var(--card);padding:0 4px;color:var(--gorria-ink)}
+.fm{color:var(--muted);font-size:14px;margin:2px 0 12px}
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.word{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.word b{font-family:"Alfa Slab One",serif;font-weight:400;color:var(--gorria-ink);display:block;font-size:16px}
+.word span{color:var(--muted);font-size:13px}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
+.foot .eu{font-family:"Alfa Slab One",serif;font-size:22px;color:var(--ink);display:block}
+.foot a{color:var(--gorria-ink);font-weight:600}
+.theme{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.theme button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;min-height:40px}
+.theme button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* iPhone SE e schermi bassi */
+@media (max-height:700px){
+  :root{--hdr:52px;--tab:54px}
+  .hlogo{width:38px;height:38px}
+  h2.vt{font-size:26px}
+  .cd{padding:12px 14px}
+  .cd .n{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <svg id="logoSvg" class="hlogo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="42" height="42" role="img" aria-label="Lui con la txapela e lei con i capelli mossi sulla funicolare di Artxanda">
+      <defs>
+        <g id="lui">
+          <path d="M-20,42 L-20,25 Q-20,14 -8,13 L8,13 Q20,14 20,25 L20,42 Z" fill="#6E6A4C"/>
+          <path d="M-7,12 L0,21 L7,12 Z" fill="#A9C4E8"/>
+          <rect x="-4" y="7" width="8" height="8" fill="#D59C76"/>
+          <circle cx="-14" cy="1" r="3.5" fill="#D59C76"/>
+          <circle cx="14" cy="1" r="3.5" fill="#D59C76"/>
+          <circle r="14" fill="#E2AA84"/>
+          <path d="M-14,-2 Q-14,-12 -6,-13 L6,-13 Q14,-12 14,-2 L12,-6 Q0,-10 -12,-6 Z" fill="#2A1F1A"/>
+          <path d="M-14,0 Q-13,17 0,18 Q13,17 14,0 Q11,10 0,10 Q-11,10 -14,0 Z" fill="#3A2A20"/>
+          <path d="M-6.5,7 Q0,3.5 6.5,7" fill="none" stroke="#3A2A20" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M-5.5,8.6 Q0,14.5 5.5,8.6 Z" fill="#fff"/>
+          <circle cx="-5" cy="-1" r="1.8" fill="#2A1F1A"/>
+          <circle cx="5" cy="-1" r="1.8" fill="#2A1F1A"/>
+          <path d="M-8.5,-5 L-2,-5.8 M2,-5.8 L8.5,-5" stroke="#2A1F1A" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M0,0 Q2.2,4 -1,5" fill="none" stroke="#B57A58" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M-16,-10 Q-15,-26 2,-26 Q18,-25 17.5,-11 Z" fill="#1E1E24"/>
+          <ellipse cx="0.5" cy="-10.5" rx="17.5" ry="3.6" fill="#1E1E24"/>
+          <path d="M2,-26 L3.5,-30" stroke="#1E1E24" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <g id="lei">
+          <circle cx="0" cy="-10" r="13" fill="#7B4B2A"/>
+          <circle cx="-12" cy="-3" r="11" fill="#7B4B2A"/>
+          <circle cx="12" cy="-3" r="11" fill="#7B4B2A"/>
+          <circle cx="-15" cy="10" r="10" fill="#7B4B2A"/>
+          <circle cx="15" cy="10" r="10" fill="#7B4B2A"/>
+          <circle cx="-14" cy="22" r="9" fill="#7B4B2A"/>
+          <circle cx="14" cy="22" r="9" fill="#7B4B2A"/>
+          <path d="M-22,4 q4,3 0,7 M-21,17 q4,3 0,7 M22,4 q-4,3 0,7 M21,17 q-4,3 0,7 M-18,-10 q3,-3 7,-1 M18,-10 q-3,-3 -7,-1" fill="none" stroke="#5A361E" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M-17,42 L-17,27 Q-17,16 -6,15 L6,15 Q17,16 17,27 L17,42 Z" fill="#D27C5A"/>
+          <rect x="-3.5" y="8" width="7" height="9" fill="#EBBC9C"/>
+          <ellipse rx="12.5" ry="13.5" fill="#F3CDB1"/>
+          <path d="M-13,3 Q-14.5,-14.5 0,-14.5 Q14.5,-14.5 13,3 Q11,-6 4,-8.5 Q-5,-10 -13,3 Z" fill="#7B4B2A"/>
+          <path d="M-12.5,1 Q-18,14 -11,27 Q-8,15 -10,4 Z M12.5,1 Q18,14 11,27 Q8,15 10,4 Z" fill="#7B4B2A"/>
+          <circle cx="-4.6" cy="1.5" r="1.8" fill="#3B2418"/>
+          <circle cx="4.6" cy="1.5" r="1.8" fill="#3B2418"/>
+          <path d="M-6.6,0.6 l-1.8,-1.6 M6.6,0.6 l1.8,-1.6" stroke="#3B2418" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M-7.5,-2.8 Q-4.6,-4.6 -1.6,-3.4 M7.5,-2.8 Q4.6,-4.6 1.6,-3.4" fill="none" stroke="#5A361E" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M0,2.5 Q1.6,5.5 -0.6,6.4" fill="none" stroke="#D29A7E" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M-3.4,9.2 Q0,12 3.4,9.2 Q0,8.2 -3.4,9.2 Z" fill="#D7837F"/>
+          <circle cx="-8" cy="6" r="2.3" fill="#F09A92" opacity=".45"/>
+          <circle cx="8" cy="6" r="2.3" fill="#F09A92" opacity=".45"/>
+          <circle cx="-12.6" cy="6.5" r="1.7" fill="#8B4A2B" stroke="#D8B25A" stroke-width=".8"/>
+        </g>
+        <clipPath id="badge"><circle cx="130" cy="130" r="122"/></clipPath>
+      </defs>
+    
+      <circle cx="130" cy="130" r="126" fill="#FBF7EF" stroke="#fff" stroke-width="4"/>
+      <g clip-path="url(#badge)">
+        <!-- cielo e sole -->
+        <circle cx="66" cy="62" r="16" fill="#FFD45C"/>
+        <g fill="#fff"><circle cx="150" cy="40" r="8"/><circle cx="161" cy="36" r="10"/><circle cx="173" cy="41" r="7"/><rect x="146" y="40" width="31" height="8" rx="4"/></g>
+        <g fill="#fff" opacity=".9"><circle cx="30" cy="104" r="6"/><circle cx="39" cy="100" r="8"/><circle cx="49" cy="105" r="5.5"/><rect x="26" y="104" width="27" height="6" rx="3"/></g>
+        <!-- monte Artxanda -->
+        <path d="M0,150 Q90,120 160,80 Q210,55 260,50 L260,260 L0,260 Z" fill="#00843D"/>
+        <path d="M0,200 Q100,170 260,110 L260,260 L0,260 Z" fill="#0A6B34"/>
+        <!-- binario -->
+        <path d="M-10,224 L270,118" stroke="#3A3A40" stroke-width="5"/>
+        <path d="M10,226 l-5,-10 M40,215 l-5,-10 M70,204 l-5,-10 M100,192 l-5,-10 M130,181 l-5,-10 M160,170 l-5,-10 M190,158 l-5,-10 M220,147 l-5,-10 M250,136 l-5,-10" stroke="#3A3A40" stroke-width="2.5"/>
+        <!-- cavo -->
+        <path d="M-10,214 L270,108" stroke="#8A857C" stroke-width="1.2" stroke-dasharray="4 3"/>
+      </g>
+    
+      <!-- vetri -->
+      <path d="M58,104 L124,104 L124,153 L58,178 Z" fill="#DCEBF5"/>
+      <path d="M140,72 L204,72 L204,122 L140,146 Z" fill="#DCEBF5"/>
+      <use href="#lui" transform="translate(91,132)"/>
+      <use href="#lei" transform="translate(172,100)"/>
+      <!-- cabina a gradini, parallela al binario -->
+      <path fill-rule="evenodd" fill="#C8102E" d="M48,194 L48,96 L132,96 L132,64 L214,64 L214,131 Z
+        M58,104 L124,104 L124,153 L58,178 Z
+        M140,72 L204,72 L204,122 L140,146 Z"/>
+      <path d="M44,96 H136 M128,64 H218" stroke="#7E0A1C" stroke-width="5" stroke-linecap="round"/>
+      <path d="M48,186 L214,123" stroke="#FBF7EF" stroke-width="3"/>
+      <path d="M132,96 V162" stroke="#A50D25" stroke-width="2"/>
+      <!-- ruote sul binario -->
+      <circle cx="70" cy="190" r="7" fill="#1E1E24"/><circle cx="70" cy="190" r="2.5" fill="#D9D5CE"/>
+      <circle cx="196" cy="142" r="7" fill="#1E1E24"/><circle cx="196" cy="142" r="2.5" fill="#D9D5CE"/>
+    </svg>
+    <div class="htxt"><div class="t">Bilbao</div><div class="s">26–29 dicembre 2026</div></div>
+    <a class="wx" href="https://www.google.com/search?q=meteo+Bilbao" target="_blank" rel="noopener" aria-label="Meteo live di Bilbao su Google">
+      <span class="i" id="wxI">🌦️</span><span id="wxT">Meteo</span>
+    </a>
+  </div>
+  <div class="mantel" aria-hidden="true"></div>
+</header>
+
+<main>
+  <!-- GIORNI -->
+  <section class="view" id="v-giorni" aria-label="Giorni">
+    <div class="cd" id="cd"></div>
+    <div class="days" role="tablist" id="days"></div>
+    <div id="day"></div>
+  </section>
+
+  <!-- MANGIARE -->
+  <section class="view" id="v-mangiare" aria-label="Dove mangiare">
+    <h2 class="vt">Jatetxeak</h2>
+    <p class="vs">Pintxos, txuleta, tortillas e copas. Segna quelli <b>provati ✓</b> e <b>prenotati 🔖</b>.</p>
+    <div class="prog"><div class="bar"><i id="barF"></i></div><b id="barT">0 / 0</b></div>
+    <div class="filters" id="filters"></div>
+    <div id="places"></div>
+  </section>
+
+  <!-- COLAZIONI -->
+  <section class="view" id="v-colazioni" aria-label="Colazioni">
+    <h2 class="vt">Gosariak</h2>
+    <p class="vs">Le 10 migliori colazioni. Nei festivi molti aprono più tardi: controllate gli orari.</p>
+    <div class="list" id="breakfast"></div>
+  </section>
+
+  <!-- PRENOTA -->
+  <section class="view" id="v-prenota" aria-label="Da prenotare">
+    <h2 class="vt">Erreserbak</h2>
+    <p class="vs">Da prenotare o controllare. Periodo natalizio: orari e chiusure possono cambiare.</p>
+    <div class="list check" id="todo"></div>
+  </section>
+
+  <!-- INFO -->
+  <section class="view" id="v-info" aria-label="Info e trasporti">
+    <h2 class="vt">Garraioak</h2>
+    <p class="vs">Ensanche, Casco Viejo e Guggenheim si girano a piedi. I mezzi servono per aeroporto, Artxanda e tratte lunghe.</p>
+
+    <div class="tip">
+      <b class="k">Il consiglio: una Barik a testa</b>
+      È la tessera ricaricabile dei trasporti di Bizkaia: costa <b>3 €</b> alle macchinette del metro. Si ricarica con 10 € circa a testa, che per 4 giorni a piedi bastano.
+    </div>
+
+    <details open>
+      <summary><span class="si">🎫</span>Quale biglietto?</summary>
+      <div class="dbody"><ul>
+        <li><b>Barik</b>: vale su metro, tram, Bilbobus, Bizkaibus, Euskotren e funicolare di Artxanda.</li>
+        <li><b>App Barik</b>: con un telefono Android con NFC sostituisce la tessera. Su iPhone serve la tessera.</li>
+        <li><b>Biglietto singolo</b>: si può, ma ogni corsa costa di più.</li>
+        <li><b>Multigiorno</b>: non c'è un abbonamento turistico di 2–3 giorni solo per i mezzi. La <b>Bilbao Bizkaia Card</b> (24, 48 o 72 ore) unisce mezzi e musei: conviene solo con molti musei. Verificate i prezzi sul sito del turismo.</li>
+      </ul></div>
+    </details>
+    <details>
+      <summary><span class="si">✈️</span>Aeroporto ↔ centro</summary>
+      <div class="dbody"><ul>
+        <li><b>Bizkaibus A3247</b>: circa 20 minuti, fermate Termibus, Gran Vía e Moyua. A bordo si paga anche con la <b>carta contactless</b>.</li>
+        <li><b>Taxi</b>: circa 25–30 €, comodo all'arrivo serale.</li>
+        <li>Il 29 partite dal centro <b>verso le 18:15</b>.</li>
+      </ul>
+      <div class="links"><a class="lbtn" href="https://www.google.com/maps/search/?api=1&query=Aeropuerto%20de%20Bilbao" target="_blank" rel="noopener">📍 Aeroporto</a></div></div>
+    </details>
+    <details>
+      <summary><span class="si">🚇</span>In città</summary>
+      <div class="dbody"><ul>
+        <li><b>Metro</b> (linee 1 e 2): fermate utili Moyua, Abando e Zazpikaleak/Casco Viejo. Si entra con la Barik.</li>
+        <li><b>Tram</b>: lungo la ría, dal Guggenheim al Casco Viejo.</li>
+        <li><b>Funicolare di Artxanda</b>: per Txakoli Simón. La stazione a valle è dietro il Campo Volantín.</li>
+        <li><b>Taxi</b>: si trovano facilmente in centro.</li>
+      </ul>
+      <div class="links"><a class="lbtn" href="https://www.google.com/maps/search/?api=1&query=Funicular%20de%20Artxanda" target="_blank" rel="noopener">📍 Funicolare</a></div></div>
+    </details>
+    <details>
+      <summary><span class="si">🚆</span>Fuori città senza auto</summary>
+      <div class="dbody"><ul>
+        <li><b>Euskotren</b>: linea per Bermeo che passa da Gernika e Mundaka.</li>
+        <li><b>Bus per San Sebastián</b>: partono dal Termibus, circa 1h20.</li>
+      </ul></div>
+    </details>
+    <details>
+      <summary><span class="si">🚗</span>Noleggio auto</summary>
+      <div class="dbody">
+        <p><b>In città (consigliato):</b> per una sola giornata conviene ritirare lunedì mattina in centro e non pagare il parcheggio della notte. Alla stazione di Abando c'è Sixt (Plaza Circular 2, ufficio 8–20, consegna 24 ore). Anche Europcar indica un punto alla stazione.</p>
+        <p><b>In aeroporto:</b> banchi al piano 0 del terminal (Avis, Hertz, Europcar, Enterprise, Sixt e altri). Conviene solo ritirando all'arrivo o riconsegnando alla partenza.</p>
+        <ul>
+          <li>Confrontate i prezzi e controllate la franchigia.</li>
+          <li>Bilbao ha una zona a basse emissioni: chiedete al ritiro se l'auto è in regola.</li>
+          <li>A dicembre le giornate sono corte: partite presto.</li>
+        </ul>
+        <div class="links">
+          <a class="lbtn" href="https://www.google.com/maps/search/?api=1&query=Sixt%20Bilbao%20Abando%20estaci%C3%B3n" target="_blank" rel="noopener">📍 Sixt Abando</a>
+          <a class="lbtn" href="https://www.google.com/maps/search/?api=1&query=Europcar%20Bilbao%20estaci%C3%B3n" target="_blank" rel="noopener">📍 Europcar</a>
+          <a class="lbtn" href="https://www.google.com/maps/search/?api=1&query=alquiler%20de%20coches%20Aeropuerto%20de%20Bilbao" target="_blank" rel="noopener">📍 In aeroporto</a>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary><span class="si">🛫</span>Voli</summary>
+      <div class="dbody">
+        <div class="flight"><span class="code">NAP</span><span class="ln"></span><span class="code">BIO</span></div>
+        <p class="fm">Sab 26 dic · 16:35 → 19:15</p>
+        <div class="flight"><span class="code">BIO</span><span class="ln"></span><span class="code">NAP</span></div>
+        <p class="fm" style="margin-bottom:0">Mar 29 dic · 20:10 → 22:35 · in aeroporto per le 19:00</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="si">🍷</span>Come funzionano i pintxos</summary>
+      <div class="dbody"><ul>
+        <li>Ordinate 1–2 pintxos e un <b>txikito</b> o un <b>zurito</b> per bar, poi cambiate.</li>
+        <li>Il pintxo "della casa" spesso si ordina caldo al bancone.</li>
+        <li>Orario d'oro: <b>13–15</b> e <b>20–22:30</b>.</li>
+      </ul></div>
+    </details>
+    <details>
+      <summary><span class="si">🗣️</span>Parole in euskera</summary>
+      <div class="dbody"><div class="gloss" id="gloss"></div></div>
+    </details>
+
+    <div class="foot">
+      <span class="eu">Topa!</span>
+      Bilbao · Abendua 2026<br>
+      <a href="index.html">Apri la versione completa</a>
+      <div class="theme" id="theme">
+        <button data-t="">Auto</button><button data-t="light">Chiaro</button><button data-t="dark">Scuro</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="Sezioni">
+  <button data-v="giorni" role="tab"><span class="ti">🗓️</span>Giorni</button>
+  <button data-v="mangiare" role="tab"><span class="ti">🍷</span>Mangiare</button>
+  <button data-v="colazioni" role="tab"><span class="ti">☕</span>Colazioni</button>
+  <button data-v="prenota" role="tab"><span class="ti">✅</span>Prenota</button>
+  <button data-v="info" role="tab"><span class="ti">🚇</span>Info</button>
+</nav>
+
+<script>
+/* ---------- DATI (uguali alla versione completa) ---------- */
+const PLACES = [
+  {n:"Globo", c:"pintxos", m:"pintxo de txangurro (imprescindibile)"},
+  {n:"La Olla", c:"pintxos", m:"quello di txuleta e quello di bacalao ahumado"},
+  {n:"Café Estoril", c:"pintxos", m:"vermut preparado e tortilla de chorizo"},
+  {n:"La Viña del Ensanche", c:"pintxos", m:"El Joselinni"},
+  {n:"Hambueysería Amaren", c:"pintxos", m:"la mini hamburguesa"},
+  {n:"La Pizarra Brasa y Barra", c:"pintxos", m:"il nigiri de txuleta"},
+  {n:"El Sacacorchos", c:"pintxos", m:"pintxo de atún"},
+  {n:"Txintxirri", c:"pintxos", m:"tortilla famosissima e alcachofas brutali"},
+  {n:"Bilbao Berria", c:"raciones", m:"un classico"},
+  {n:"La Pizarra", c:"raciones", m:"raciones e menú del día"},
+  {n:"Monocromo", c:"raciones", m:"raciones e menú del día"},
+  {n:"Ambigú", c:"raciones", m:"raciones e menú del día"},
+  {n:"Las Cepas", c:"raciones", m:"raciones e menú del día"},
+  {n:"La Viña del Ensanche", c:"raciones", m:"anche a tavola, non solo al banco"},
+  {n:"Amaren", c:"txuleta", m:"txuleta de buey, brutale ma cara", q:"Amaren restaurante Bilbao"},
+  {n:"Goizeko Izarra", c:"txuleta", m:"classico"},
+  {n:"Txakoli Simón", c:"txuleta", m:"classico, sul monte Artxanda", q:"Txakoli Simon Artxanda Bilbao"},
+  {n:"Casa Rufo", c:"txuleta", m:"classico"},
+  {n:"Aitxu", c:"tortillas", m:"tortilla famosa"},
+  {n:"Huevo Frito", c:"tortillas", m:"tortilla famosa"},
+  {n:"Txintxirri", c:"tortillas", m:"tortilla famosa"},
+  {n:"Mr Marvelous", c:"tortillas", m:"tortilla famosa"},
+  {n:"Art Bilbao", c:"copas", m:"terrazza all'ultimo piano con vista sul Guggenheim", q:"Hotel Bilbao Art rooftop"},
+  {n:"Bar Antigua Cigarrería", c:"copas", m:"locale antico bellissimo"},
+  {n:"Terraza de Yandiola", c:"copas", m:"terrazza su Azkuna Zentroa", q:"Yandiola Azkuna Zentroa Bilbao"},
+];
+const CATS = {
+  pintxos:{l:"Pintxos", eu:"Pintxoak"},
+  raciones:{l:"Raciones & menú", eu:"Errazioak"},
+  txuleta:{l:"Txuleta", eu:"Txuleta"},
+  tortillas:{l:"Tortillas", eu:"Tortillak"},
+  copas:{l:"Copas", eu:"Kopak"},
+};
+const DAYS = [
+  { id:"26", eu:"Larunbata", it:"Sab", num:26,
+    title:"Iritsiera · Arrivo e primo giro",
+    intro:"Si atterra la sera: check-in veloce e subito nell'Ensanche per i primi pintxos.",
+    items:[
+      {t:"19:15", tag:"trasporto", h:"Atterraggio a Bilbao", q:"Aeropuerto de Bilbao", d:"Bus A3247 (circa 20 min) o taxi verso il centro."},
+      {t:"20:15", tag:"trasporto", h:"Check-in", d:"Lasciate le valigie e uscite subito: i bar si riempiono presto."},
+      {t:"21:00", tag:"pintxos", h:"Primo giro di pintxos nell'Ensanche", d:"Partenza con il txangurro di Globo, poi Joselinni e La Olla.", p:["Globo","La Viña del Ensanche","La Olla"]},
+      {t:"23:00", tag:"copa", h:"Una copa", d:"In un locale storico bellissimo.", p:["Bar Antigua Cigarrería"]},
+    ]},
+  { id:"27", eu:"Igandea", it:"Dom", num:27,
+    title:"Alde Zaharra · Casco Viejo e txuleta con vista",
+    intro:"La domenica mattina è il momento più vivo del Casco Viejo. La sera molti locali chiudono: meglio un pranzo abbondante.",
+    warn:"Domenica sera molti bar e ristoranti chiudono: controllate gli orari.",
+    items:[
+      {t:"10:30", tag:"visita", h:"Casco Viejo e Siete Calles", q:"Plaza Nueva Bilbao", d:"Plaza Nueva la domenica mattina, con il mercatino e tanta gente del posto. Poi la Catedral de Santiago e il Mercado de la Ribera da fuori."},
+      {t:"12:30", tag:"pintxos", h:"Vermut della domenica", d:"Vermut preparado e tortilla de chorizo.", p:["Café Estoril"]},
+      {t:"14:00", tag:"txuleta", h:"Pranzo ad Artxanda", d:"Funicolare fino in cima e txuleta con la città ai piedi. Da prenotare.", p:["Txakoli Simón"]},
+      {t:"17:00", tag:"visita", h:"Guggenheim e la ría", q:"Museo Guggenheim Bilbao", d:"Il museo (lunedì è chiuso), Puppy e Maman, poi la passeggiata fino al ponte Zubizuri."},
+      {t:"20:00", tag:"copa", h:"Drink in terrazza", d:"Davanti al Guggenheim illuminato.", p:["Art Bilbao"]},
+      {t:"21:30", tag:"pintxos", h:"Cena leggera", d:"Quello che trovate aperto: domenica sera la scelta è ridotta."},
+    ]},
+  { id:"28", eu:"Astelehena", it:"Lun", num:28,
+    title:"Autoz · Giornata in macchina",
+    intro:"Il giorno in cui Bilbao riposa: si esce in macchina. Scegliete un'opzione.",
+    warn:"Lunedì molti locali di Bilbao sono chiusi: verificate anche quelli per la cena.",
+    options:{
+      A:{label:"A · Costa", items:[
+        {t:"09:00", tag:"auto", h:"Ritiro auto e partenza", d:"Circa 40 minuti verso la costa."},
+        {t:"10:00", tag:"visita", h:"San Juan de Gaztelugatxe", q:"San Juan de Gaztelugatxe", d:"L'eremo sul mare, circa 240 gradini. Controllate se in inverno serve la prenotazione gratuita e com'è il meteo."},
+        {t:"13:30", tag:"pintxos", h:"Pranzo a Bermeo", q:"Puerto de Bermeo", d:"Pesce al porto di pescatori."},
+        {t:"15:30", tag:"visita", h:"Mundaka", q:"Mundaka, Bizkaia", d:"Il paesino di surfisti affacciato sull'estuario di Urdaibai."},
+        {t:"16:30", tag:"visita", h:"Gernika", q:"Árbol de Gernika", d:"L'albero di Gernika, la Casa de Juntas e il murale del Guernica."},
+        {t:"18:30", tag:"auto", h:"Rientro a Bilbao", d:"Riconsegna dell'auto."},
+        {t:"21:00", tag:"pintxos", h:"Cena con tortilla", d:"Se aperti di lunedì.", p:["Txintxirri","Huevo Frito"]},
+      ]},
+      B:{label:"B · Donostia", items:[
+        {t:"09:00", tag:"auto", h:"Ritiro auto e partenza", d:"Circa 1h15 fino a San Sebastián."},
+        {t:"10:30", tag:"visita", h:"La Concha e Monte Igueldo", q:"Playa de La Concha, San Sebastián", d:"Passeggiata lungo la baia e funicolare per il panorama."},
+        {t:"13:30", tag:"pintxos", h:"Pintxos nella Parte Vieja", q:"Parte Vieja, San Sebastián", d:"Anche qui alcuni bar riposano di lunedì: controllate prima."},
+        {t:"16:30", tag:"visita", h:"Getaria", q:"Getaria, Gipuzkoa", d:"Il borgo marinaro del txakoli, sulla via del ritorno."},
+        {t:"19:00", tag:"auto", h:"Rientro a Bilbao", d:"Riconsegna dell'auto."},
+        {t:"21:00", tag:"pintxos", h:"Cena con tortilla", d:"Se aperti di lunedì.", p:["Txintxirri","Huevo Frito"]},
+      ]},
+    }},
+  { id:"29", eu:"Asteartea", it:"Mar", num:29,
+    title:"Agur · Ultimo giorno",
+    intro:"Mattina di cultura, pranzo importante, ultimo giro e poi in aeroporto.",
+    items:[
+      {t:"10:00", tag:"visita", h:"Guggenheim o Azkuna Zentroa", q:"Museo Guggenheim Bilbao", d:"Se il museo l'avete già visto: Azkuna Zentroa e il Mercado de la Ribera."},
+      {t:"13:30", tag:"txuleta", h:"Pranzo: la grande txuleta", d:"Il gran finale. In alternativa un menú del día da Bilbao Berria o La Pizarra.", p:["Amaren","Casa Rufo","Goizeko Izarra"]},
+      {t:"16:00", tag:"pintxos", h:"Ultimo giro di pintxos", d:"I pintxos che mancano all'appello.", p:["El Sacacorchos","La Pizarra Brasa y Barra","Hambueysería Amaren"]},
+      {t:"17:30", tag:"copa", h:"Brindisi finale", d:"Topa!", p:["Terraza de Yandiola"]},
+      {t:"18:15", tag:"trasporto", h:"Verso l'aeroporto", q:"Aeropuerto de Bilbao", d:"Volo BIO → NAP alle 20:10."},
+    ]},
+];
+const TODO = [
+  {id:"t-simon", i:"🍽️", k:"food", h:"Txakoli Simón", s:"Ristorante · pranzo di domenica 27"},
+  {id:"t-txuleta", i:"🍽️", k:"food", h:"Txuleta di martedì", s:"Ristorante · Amaren, Casa Rufo o Goizeko Izarra"},
+  {id:"t-gugg", i:"🎨", k:"art", h:"Biglietti Guggenheim", s:"Museo · domenica 27 o martedì 29"},
+  {id:"t-car", i:"🚗", k:"car", h:"Noleggio auto per lunedì 28", s:"Auto · ritiro in città o in aeroporto"},
+  {id:"t-gaztelu", i:"⛰️", k:"place", h:"Gaztelugatxe", s:"Luogo · serve la prenotazione gratuita in inverno?"},
+  {id:"t-orari", i:"🕐", k:"food", h:"Orari natalizi dei bar", s:"Bar · soprattutto domenica sera e lunedì"},
+  {id:"t-bags", i:"🧳", k:"place", h:"Deposito bagagli del 29", s:"Se il check-out è al mattino"},
+];
+const GOSARIAK = [
+  {n:"Café Iruña", m:"caffè storico del 1903, colazione classica in un salone d'epoca"},
+  {n:"Cokoon Café", m:"specialty coffee e brunch, vicino al Guggenheim", q:"Cokoon Cafe Iparraguirre Bilbao"},
+  {n:"Sanwicoffee", m:"specialty coffee in centro, vicino alla zona dei musei"},
+  {n:"Pastelería Don Manuel", m:"una delle migliori pasticcerie per una colazione dolce", q:"Don Manuel pastelería Bilbao"},
+  {n:"Panko", m:"pane a lievito madre cotto nel forno a legna, colazioni e brunch", q:"Panko Bilbao"},
+  {n:"Cinnamon Coffeelab", m:"colazioni sane (uova e avocado), vicino ai giardini di Albia", q:"Cinnamon Coffee Lab Bilbao"},
+  {n:"Mami Lou", m:"torte buonissime, per chi vuole il dolce", q:"Mami Lou Bilbao"},
+  {n:"El Obrador de Bilbao", m:"panetteria e caffetteria, brunch nei weekend e nei festivi"},
+  {n:"Bihotz Café", m:"caffetteria accogliente, ottima per un caffè fatto bene"},
+  {n:"Happy River", m:"brunch dalle 10 sulla terrazza riscaldata affacciata sulla ría", q:"Happy River Bilbao"},
+];
+const GLOSS = [
+  ["Kaixo","ciao"],["Egun on","buongiorno"],["Gabon","buonasera"],["Eskerrik asko","grazie mille"],
+  ["Mesedez","per favore"],["Agur","arrivederci"],["Topa!","cin cin!"],["Kontua, mesedez","il conto, per favore"],
+  ["Txikito","bicchierino di vino"],["Zurito","birra piccola"],["Txakoli","bianco frizzante basco"],
+  ["Gilda","acciuga, oliva e guindilla"],["Txangurro","granseola"],["Txuleta","costata alla brace"],
+];
+
+/* ---------- STATO: stessa chiave della versione completa ---------- */
+const KEY = "bilbao26-v1";
+let state = {done:{}, booked:{}, todo:{}, opt:"A", theme:null, mview:"giorni"};
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} };
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mapUrl = p => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.q || (p.n + " Bilbao"));
+const findPlace = n => PLACES.find(p => p.n === n) || {n};
+const eventUrl = i => i.q ? mapUrl({q:i.q}) : (i.p && i.p.length ? mapUrl(findPlace(i.p[0])) : null);
+const openUrl = u => window.open(u, "_blank", "noopener");
+
+/* ---------- TEMA ---------- */
+function applyTheme(){
+  if (state.theme) document.documentElement.setAttribute("data-theme", state.theme);
+  else document.documentElement.removeAttribute("data-theme");
+  $$("#theme button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.t || null) === (state.theme || null)));
+}
+$$("#theme button").forEach(b => b.onclick = () => { state.theme = b.dataset.t || null; save(); applyTheme(); });
+applyTheme();
+
+/* ---------- NAVIGAZIONE ---------- */
+function show(v){
+  state.mview = v; save();
+  $$(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  $$(".tabbar button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === v));
+  window.scrollTo(0, 0);
+}
+$$(".tabbar button").forEach(b => b.onclick = () => show(b.dataset.v));
+
+/* ---------- COUNTDOWN ---------- */
+const DEPART = new Date("2026-12-26T16:35:00+01:00");
+const RETURN = new Date("2026-12-29T22:35:00+01:00");
+function tick(){
+  const el = $("#cd"), now = new Date();
+  if (now < DEPART){
+    let s = Math.floor((DEPART - now) / 1000);
+    const d = Math.floor(s / 86400); s %= 86400;
+    const h = Math.floor(s / 3600); s %= 3600;
+    const m = Math.floor(s / 60);
+    el.innerHTML = `<div><div class="k">Si parte tra</div><div class="nums">
+      <div><div class="n">${d}</div><div class="l">egun · giorni</div></div>
+      <div><div class="n">${h}</div><div class="l">ordu · ore</div></div>
+      <div><div class="n">${m}</div><div class="l">minutu</div></div></div></div>`;
+  } else if (now < RETURN){
+    el.innerHTML = `<div class="msg">Bilbon zaudete! Siete a Bilbao 🍷</div>`;
+  } else {
+    el.innerHTML = `<div class="msg">Eskerrik asko, Bilbo! Alla prossima.</div>`;
+  }
+}
+tick(); setInterval(tick, 30000);
+
+/* ---------- GIORNI ---------- */
+function todayId(){
+  const f = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const m = f.match(/^2026-12-(2[6-9])$/);
+  return m ? m[1] : null;
+}
+const TODAY = todayId();
+let current = TODAY || "26";
+
+function renderDays(){
+  $("#days").innerHTML = DAYS.map(d => `
+    <button class="day" role="tab" aria-selected="${d.id === current}" data-id="${d.id}">
+      <span class="eu">${d.eu}</span><span class="num">${d.num}</span><span class="d">${d.it}</span>
+      ${d.id === TODAY ? '<span class="today">GAUR</span>' : ''}
+    </button>`).join("");
+  $$(".day").forEach(b => b.onclick = () => { current = b.dataset.id; renderDays(); renderDay(); });
+}
+function chips(names){
+  if (!names) return "";
+  return `<div class="chips">${names.map(n =>
+    `<a class="pchip ${state.done[n] ? 'done' : ''}" href="${mapUrl(findPlace(n))}" target="_blank" rel="noopener"><span class="dot"></span>${esc(n)}</a>`
+  ).join("")}</div>`;
+}
+function renderDay(){
+  const d = DAYS.find(x => x.id === current);
+  const items = d.options ? d.options[state.opt].items : d.items;
+  $("#day").innerHTML = `
+    <div class="dhead"><h3>${esc(d.title)}</h3><p>${esc(d.intro)}</p>${d.warn ? `<div class="warn">${esc(d.warn)}</div>` : ""}</div>
+    ${d.options ? `<div class="opts">${Object.entries(d.options).map(([k,o]) =>
+      `<button data-opt="${k}" aria-pressed="${state.opt === k}">${esc(o.label)}</button>`).join("")}</div>` : ""}
+    ${items.map(i => { const u = eventUrl(i); return `
+      <div class="ev ${u ? 'map' : ''}" ${u ? `data-map="${esc(u)}" role="link" tabindex="0" aria-label="${esc(i.h)}: apri su Google Maps"` : ""}>
+        <div class="tm">${i.t}</div>
+        <div><span class="tag ${i.tag}">${i.tag}</span><p class="h">${esc(i.h)}</p><p class="ds">${esc(i.d)}</p>${chips(i.p)}</div>
+        ${u ? '<div class="pin" aria-hidden="true">📍</div>' : '<div></div>'}
+      </div>`; }).join("")}`;
+  $$("[data-opt]").forEach(b => b.onclick = () => { state.opt = b.dataset.opt; save(); renderDay(); });
+  $$(".ev[data-map]").forEach(el => {
+    el.addEventListener("click", e => { if (!e.target.closest("a")) openUrl(el.dataset.map); });
+    el.addEventListener("keydown", e => { if (e.key === "Enter") openUrl(el.dataset.map); });
+  });
+}
+
+/* ---------- POSTI ---------- */
+let filter = "all";
+function renderFilters(){
+  const opts = [["all","Tutti"], ...Object.entries(CATS).map(([k,v]) => [k, v.l]), ["todo","Da provare"]];
+  $("#filters").innerHTML = opts.map(([k,l]) => `<button data-f="${k}" aria-pressed="${filter === k}">${esc(l)}</button>`).join("");
+  $$("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; renderFilters(); renderPlaces(); });
+}
+function row(p, rank){
+  const done = !!state.done[p.n], booked = !!state.booked[p.n];
+  return `<div class="row ${done ? 'done' : ''}">
+    <div class="info"><div class="pn">${rank ? `<span class="rank">${rank}</span>` : ""}${esc(p.n)}</div><div class="pm">${esc(p.m)}</div></div>
+    <button class="ibtn ok" data-done="${esc(p.n)}" aria-pressed="${done}" aria-label="Provato">✓</button>
+    ${rank ? "" : `<button class="ibtn bk" data-book="${esc(p.n)}" aria-pressed="${booked}" aria-label="Prenotato">🔖</button>`}
+    <a class="ibtn" href="${mapUrl(p)}" target="_blank" rel="noopener" aria-label="Apri ${esc(p.n)} su Google Maps">📍</a>
+  </div>`;
+}
+function renderPlaces(){
+  const unique = [...new Set(PLACES.map(p => p.n))];
+  const doneCount = unique.filter(n => state.done[n]).length;
+  $("#barF").style.width = (doneCount / unique.length * 100) + "%";
+  $("#barT").textContent = `${doneCount} / ${unique.length}`;
+  let html = "";
+  for (const [k, cat] of Object.entries(CATS)){
+    if (filter !== "all" && filter !== "todo" && filter !== k) continue;
+    let list = PLACES.filter(p => p.c === k);
+    if (filter === "todo") list = list.filter(p => !state.done[p.n]);
+    if (!list.length) continue;
+    html += `<div class="cat">${esc(cat.l)}</div><div class="list">${list.map(p => row(p)).join("")}</div>`;
+  }
+  $("#places").innerHTML = html || `<p class="vs">Li avete provati tutti. Zorionak! 🎉</p>`;
+  bind();
+}
+function renderBreakfast(){
+  $("#breakfast").innerHTML = GOSARIAK.map((p, i) => row(p, i + 1)).join("");
+  bind();
+}
+function bind(){
+  $$("[data-done]").forEach(b => b.onclick = () => {
+    const n = b.dataset.done; state.done[n] = !state.done[n]; save(); renderPlaces(); renderBreakfast(); renderDay();
+  });
+  $$("[data-book]").forEach(b => b.onclick = () => {
+    const n = b.dataset.book; state.booked[n] = !state.booked[n]; save(); renderPlaces();
+  });
+}
+
+/* ---------- PRENOTA & PAROLE ---------- */
+function renderTodo(){
+  $("#todo").innerHTML = TODO.map(t => `
+    <div class="row"><label for="${t.id}">
+      <span class="ico ${t.k}" aria-hidden="true">${t.i}</span>
+      <span style="flex:1;min-width:0"><b>${esc(t.h)}</b><small>${esc(t.s)}</small></span>
+      <input type="checkbox" id="${t.id}" ${state.todo[t.id] ? 'checked' : ''}>
+    </label></div>`).join("");
+  $$("#todo input").forEach(i => i.onchange = () => { state.todo[i.id] = i.checked; save(); });
+}
+$("#gloss").innerHTML = GLOSS.map(([w,t]) => `<div class="word"><b>${esc(w)}</b><span>${esc(t)}</span></div>`).join("");
+
+/* ---------- METEO LIVE ---------- */
+function weatherIcon(c){
+  if (c === 0) return "☀️";
+  if (c <= 2) return "🌤️";
+  if (c === 3) return "☁️";
+  if (c <= 48) return "🌫️";
+  if (c <= 67 || (c >= 80 && c <= 82)) return "🌧️";
+  if (c <= 77 || c === 85 || c === 86) return "❄️";
+  return "⛈️";
+}
+fetch("https://api.open-meteo.com/v1/forecast?latitude=43.263&longitude=-2.935&current=temperature_2m,weather_code&timezone=Europe%2FMadrid")
+  .then(r => r.json())
+  .then(d => {
+    const c = d && d.current; if (!c) return;
+    $("#wxI").textContent = weatherIcon(c.weather_code);
+    $("#wxT").textContent = Math.round(c.temperature_2m) + "°";
+  }).catch(() => {});
+
+/* ---------- ICONA PER "AGGIUNGI A HOME" (dal logo) ---------- */
+(function makeTouchIcon(){
+  try {
+    const svg = document.getElementById("logoSvg");
+    const xml = new XMLSerializer().serializeToString(svg);
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = c.height = 180;
+      const x = c.getContext("2d");
+      x.fillStyle = "#C8102E"; x.fillRect(0, 0, 180, 180);
+      x.drawImage(img, 8, 8, 164, 164);
+      const l = document.createElement("link"); l.rel = "apple-touch-icon"; l.href = c.toDataURL("image/png");
+      document.head.appendChild(l);
+    };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+  } catch(e){}
+})();
+
+renderDays(); renderDay(); renderFilters(); renderPlaces(); renderBreakfast(); renderTodo();
+show(["giorni","mangiare","colazioni","prenota","info"].includes(state.mview) ? state.mview : "giorni");
+</script>
+</body>
+</html>

@@ -7,7 +7,9 @@ Itinerario web per il viaggio a Bilbao dal 26 al 29 dicembre 2026, in stile basc
 - **Erreserbak**: checklist di cosa prenotare
 - **Argibideak** e **Hiztegia**: info pratiche e parole utili in euskera
 
-È un unico file `index.html`, senza build. I segni di spunta restano salvati nel browser di ciascun dispositivo.
+C'è anche `indexSmartphone.html`, una versione per iPhone (12 e SE) con barra di navigazione in basso. Da Safari si può aggiungere alla schermata Home e si apre come un'app.
+
+Ogni pagina è un unico file HTML, senza build. I segni di spunta restano salvati nel browser di ciascun dispositivo.
 
 ## Pubblicarlo con GitHub Pages
 
