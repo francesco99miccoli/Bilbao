@@ -1,0 +1,20 @@
+# Bilbo · Abendua 2026
+
+Itinerario web per il viaggio a Bilbao dal 26 al 29 dicembre 2026, in stile basco.
+
+- **Egunak**: programma giorno per giorno, con la giornata in macchina (opzione costa o San Sebastián)
+- **Jatetxeak**: pintxos, txuleta, tortillas e copas, con i pulsanti "provato" e "prenotato" e il link alla mappa
+- **Erreserbak**: checklist di cosa prenotare
+- **Argibideak** e **Hiztegia**: info pratiche e parole utili in euskera
+
+È un unico file `index.html`, senza build. I segni di spunta restano salvati nel browser di ciascun dispositivo.
+
+## Pubblicarlo con GitHub Pages
+
+1. Carica `index.html` (e questo README) nella root del repo.
+2. Vai in **Settings → Pages** e scegli **Deploy from a branch**, branch `main`, cartella `/ (root)`.
+3. Dopo un minuto il sito è su `https://<utente>.github.io/Bilbao/`.
+
+## Modificare l'itinerario
+
+Tutti i contenuti sono negli array `DAYS`, `PLACES`, `TODO` e `GLOSS` all'inizio dello `<script>` in `index.html`.
